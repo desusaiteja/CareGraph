@@ -1,536 +1,427 @@
-"""
-Neo4j graph database layer for CareGraph.
+"""Neo4j: every read the site makes, plus the daily rebuild of the demo graph.
 
 Graph model:
   (:Senior)-[:TAKES]->(:Medication)
   (:Senior)-[:REPORTED]->(:Symptom)
   (:Senior)-[:NEEDS]->(:Service)
   (:Senior)-[:HAS_CONTACT]->(:FamilyMember)
-  (:Senior)-[:CHECKED_IN]->(:CheckIn)-[:DETECTED]->(:Concern)
+  (:Senior)-[:CHECKED_IN]->(:CheckIn)-[:DETECTED]->(:Symptom)
+  (:CheckIn)-[:TRIGGERED]->(:Alert)
   (:Medication)-[:INTERACTS_WITH]->(:Medication)
   (:Medication)-[:SIDE_EFFECT]->(:Symptom)
-  (:Symptom)-[:SUGGESTS]->(:Condition)
-  (:Service)-[:PROVIDED_BY]->(:Provider)
-  (:CheckIn)-[:TRIGGERED]->(:Alert)-[:NOTIFIED]->(:FamilyMember)
+  (:Symptom)-[:SUGGESTS]->(:Condition)<-[:CAN_TREAT]-(:Doctor)-[:PRACTICES_AT]->(:Clinic)
+
+Every demo node also carries the :CareGraph label. The daily rebuild deletes only those,
+so it can never touch anything else stored in the same database.
 """
 
 from __future__ import annotations
 
 import logging
-from collections import defaultdict
+import threading
+import time
 from datetime import datetime
-from typing import Any
 
 from neo4j import GraphDatabase
+from neo4j.exceptions import AuthError, ClientError, DriverError, Neo4jError
 
+from app import demo_data
 from app.config import settings
+from app.vocabulary import SERVICES, SYMPTOMS
 
 logger = logging.getLogger(__name__)
 
+RETRY_AFTER_SECONDS = 60
+
 _driver = None
+_driver_lock = threading.Lock()
+_down_until = 0.0
 
 
-def get_driver():
+class GraphUnavailable(Exception):
+    """Neo4j could not answer. Callers fall back to the saved copy."""
+
+
+def _get_driver():
     global _driver
-    if _driver is None:
-        _driver = GraphDatabase.driver(
-            settings.neo4j_uri,
-            auth=(settings.neo4j_user, settings.neo4j_password),
-        )
-        logger.info("Connected to Neo4j at %s", settings.neo4j_uri)
-    return _driver
+    with _driver_lock:
+        if _driver is None:
+            _driver = GraphDatabase.driver(
+                settings.neo4j_uri, auth=(settings.neo4j_user, settings.neo4j_password),
+                # Give up quickly: the saved copy is ready, so a visitor should not wait for retries.
+                connection_timeout=2.5, connection_acquisition_timeout=4, max_transaction_retry_time=0.5,
+                max_connection_lifetime=300, liveness_check_timeout=30,
+            )
+        return _driver
 
 
-def close_driver():
+def close_driver() -> None:
     global _driver
-    if _driver:
-        _driver.close()
-        _driver = None
+    with _driver_lock:
+        if _driver:
+            _driver.close()
+            _driver = None
 
 
-def run_query(query: str, params: dict | None = None) -> list[dict]:
-    """Run a Cypher query and return results as list of dicts."""
-    driver = get_driver()
-    session_kwargs = {"database": settings.neo4j_database} if settings.neo4j_database else {}
-    with driver.session(**session_kwargs) as session:
-        result = session.run(query, params or {})
-        return [dict(record) for record in result]
+def _with_session(work, *, force: bool = False):
+    """Run `work(session)`. After a failure, fail fast for a minute instead of making
+    every visitor wait for the same timeout. `force` tries anyway."""
+    global _down_until
+    if not settings.neo4j_uri:
+        raise GraphUnavailable("NEO4J_URI is not set")
+    if not force and time.monotonic() < _down_until:
+        raise GraphUnavailable("Neo4j was unreachable moments ago")
+    try:
+        with _get_driver().session(database=settings.neo4j_database) as session:
+            result = work(session)
+        _down_until = 0.0
+        return result
+    except (Neo4jError, DriverError, OSError, ValueError) as error:  # ValueError: DNS lookup failed
+        # A rejected query says nothing about the next one. A failed connection or login does.
+        if isinstance(error, AuthError) or not isinstance(error, ClientError):
+            _down_until = time.monotonic() + RETRY_AFTER_SECONDS
+        logger.error("Neo4j could not answer: %s: %s", type(error).__name__, error)
+        raise GraphUnavailable(str(error)) from error
 
 
-def run_write(query: str, params: dict | None = None) -> None:
-    """Run a write Cypher query."""
-    driver = get_driver()
-    session_kwargs = {"database": settings.neo4j_database} if settings.neo4j_database else {}
-    with driver.session(**session_kwargs) as session:
-        session.run(query, params or {})
+def run_query(query: str, **params) -> list[dict]:
+    return _with_session(lambda s: s.execute_read(lambda tx: [r.data() for r in tx.run(query, **params)]))
 
 
-# ── Schema Setup ──
+# ── Seniors, check-ins, alerts ──
 
-def setup_schema():
-    """Create constraints and indexes for the graph."""
-    constraints = [
-        "CREATE CONSTRAINT IF NOT EXISTS FOR (s:Senior) REQUIRE s.phone IS UNIQUE",
-        "CREATE CONSTRAINT IF NOT EXISTS FOR (m:Medication) REQUIRE m.name IS UNIQUE",
-        "CREATE CONSTRAINT IF NOT EXISTS FOR (sy:Symptom) REQUIRE sy.name IS UNIQUE",
-        "CREATE CONSTRAINT IF NOT EXISTS FOR (c:Condition) REQUIRE c.name IS UNIQUE",
-        "CREATE CONSTRAINT IF NOT EXISTS FOR (p:Provider) REQUIRE p.name IS UNIQUE",
-        "CREATE INDEX IF NOT EXISTS FOR (ci:CheckIn) ON (ci.timestamp)",
-        "CREATE INDEX IF NOT EXISTS FOR (a:Alert) ON (a.timestamp)",
-    ]
-    for q in constraints:
-        try:
-            run_write(q)
-        except Exception as e:
-            logger.debug("Schema setup: %s", e)
-    logger.info("Neo4j schema ready")
+_SENIOR = """
+    OPTIONAL MATCH (s)-[t:TAKES]->(m:Medication)
+    WITH s, m ORDER BY t.position
+    WITH s, collect(m.name) AS medications
+    OPTIONAL MATCH (s)-[:HAS_CONTACT]->(f:FamilyMember)
+    WITH s, medications, collect(f {.name, .phone, .relation}) AS emergency_contacts
+    RETURN s.name AS name, s.phone AS phone, s.checkin_schedule AS checkin_schedule,
+           s.notes AS notes, medications, emergency_contacts
+    ORDER BY name
+"""
 
-
-# ── Senior CRUD ──
-
-def create_senior(name: str, phone: str, medications: list[str],
-                  checkin_schedule: str = "09:00", notes: str = "",
-                  emergency_contacts: list[dict] = None) -> dict:
-    """Create a Senior node with medications and emergency contacts."""
-    run_write("""
-        MERGE (s:Senior {phone: $phone})
-        SET s.name = $name, s.checkin_schedule = $schedule, s.notes = $notes,
-            s.created_at = datetime()
-    """, {"phone": phone, "name": name, "schedule": checkin_schedule, "notes": notes})
-
-    # Create medication nodes and relationships
-    for med in medications:
-        run_write("""
-            MERGE (m:Medication {name: $med})
-            WITH m
-            MATCH (s:Senior {phone: $phone})
-            MERGE (s)-[:TAKES]->(m)
-        """, {"med": med, "phone": phone})
-
-    # Create emergency contacts
-    for contact in (emergency_contacts or []):
-        c_name = contact.get("name", "")
-        c_phone = contact.get("phone", "")
-        c_relation = contact.get("relation", "")
-        if c_name or c_phone:
-            run_write("""
-                MERGE (f:FamilyMember {phone: $c_phone})
-                SET f.name = $c_name, f.relation = $c_relation
-                WITH f
-                MATCH (s:Senior {phone: $phone})
-                MERGE (s)-[:HAS_CONTACT]->(f)
-            """, {"c_phone": c_phone, "c_name": c_name, "c_relation": c_relation, "phone": phone})
-
-    return get_senior(phone)
-
-
-def get_senior(phone: str) -> dict | None:
-    """Get a senior with their medications and contacts."""
-    results = run_query("""
-        MATCH (s:Senior {phone: $phone})
-        OPTIONAL MATCH (s)-[:TAKES]->(m:Medication)
-        OPTIONAL MATCH (s)-[:HAS_CONTACT]->(f:FamilyMember)
-        RETURN s.name AS name, s.phone AS phone, s.checkin_schedule AS checkin_schedule,
-               s.notes AS notes,
-               collect(DISTINCT m.name) AS medications,
-               collect(DISTINCT {name: f.name, phone: f.phone, relation: f.relation}) AS emergency_contacts
-    """, {"phone": phone})
-    if not results:
-        return None
-    r = results[0]
-    # Clean up null contacts
-    contacts = [c for c in r["emergency_contacts"] if c.get("name") or c.get("phone")]
-    return {
-        "name": r["name"], "phone": r["phone"],
-        "medications": r["medications"],
-        "checkin_schedule": r["checkin_schedule"] or "09:00",
-        "notes": r["notes"] or "",
-        "emergency_contacts": contacts,
-    }
+_CHECKIN_FIELDS = """
+    ci.key AS key, s.phone AS senior_phone, s.name AS senior_name, ci.timestamp AS timestamp,
+    ci.transcript AS transcript, ci.mood AS mood, ci.wellness_score AS wellness_score,
+    ci.medication_taken AS medication_taken, ci.summary AS summary
+"""
 
 
 def list_seniors() -> list[dict]:
-    """List all seniors with their medications."""
-    results = run_query("""
-        MATCH (s:Senior)
-        OPTIONAL MATCH (s)-[:TAKES]->(m:Medication)
-        OPTIONAL MATCH (s)-[:HAS_CONTACT]->(f:FamilyMember)
-        RETURN s.name AS name, s.phone AS phone, s.checkin_schedule AS checkin_schedule,
-               s.notes AS notes,
-               collect(DISTINCT m.name) AS medications,
-               collect(DISTINCT {name: f.name, phone: f.phone, relation: f.relation}) AS emergency_contacts
-        ORDER BY s.name
-    """)
-    seniors = []
-    for r in results:
-        contacts = [c for c in r["emergency_contacts"] if c.get("name") or c.get("phone")]
-        seniors.append({
-            "name": r["name"], "phone": r["phone"],
-            "medications": r["medications"],
-            "checkin_schedule": r["checkin_schedule"] or "09:00",
-            "notes": r["notes"] or "",
-            "emergency_contacts": contacts,
-        })
-    return seniors
+    return run_query("MATCH (s:Senior)" + _SENIOR)
 
 
-def delete_senior(phone: str) -> bool:
-    """Delete a senior and their relationships."""
-    results = run_query("MATCH (s:Senior {phone: $phone}) RETURN s", {"phone": phone})
-    if not results:
-        return False
-    run_write("""
-        MATCH (s:Senior {phone: $phone})
-        OPTIONAL MATCH (s)-[r]-()
-        DELETE r, s
-    """, {"phone": phone})
-    return True
+def get_senior(phone: str) -> dict | None:
+    rows = run_query("MATCH (s:Senior {phone: $phone})" + _SENIOR, phone=phone)
+    return rows[0] if rows else None
 
 
-# ── Check-ins ──
-
-def store_checkin(senior_phone: str, call_id: str, timestamp: str,
-                  transcript: str, mood: str, wellness_score: int,
-                  medication_taken: bool | None, concerns: list[str],
-                  service_requests: list[dict], summary: str) -> str:
-    """Store a check-in and create symptom/concern relationships."""
-    checkin_key = f"{senior_phone}:{call_id}" if call_id else f"{senior_phone}:{timestamp}"
-
-    run_write("""
-        MATCH (s:Senior {phone: $phone})
-        MERGE (ci:CheckIn {key: $key})
-        ON CREATE SET
-            ci.call_id = $call_id, ci.timestamp = $timestamp,
-            ci.transcript = $transcript, ci.mood = $mood, ci.wellness_score = $score,
-            ci.medication_taken = $med_taken, ci.summary = $summary
-        ON MATCH SET
-            ci.call_id = coalesce(ci.call_id, $call_id),
-            ci.timestamp = coalesce(ci.timestamp, $timestamp),
-            ci.transcript = CASE WHEN ci.transcript IS NULL OR ci.transcript = '' THEN $transcript ELSE ci.transcript END,
-            ci.mood = coalesce(ci.mood, $mood),
-            ci.wellness_score = coalesce(ci.wellness_score, $score),
-            ci.medication_taken = coalesce(ci.medication_taken, $med_taken),
-            ci.summary = CASE WHEN ci.summary IS NULL OR ci.summary = '' THEN $summary ELSE ci.summary END
-        MERGE (s)-[:CHECKED_IN]->(ci)
-    """, {
-        "phone": senior_phone, "key": checkin_key, "call_id": call_id,
-        "timestamp": timestamp, "transcript": transcript, "mood": mood,
-        "score": wellness_score, "med_taken": medication_taken, "summary": summary,
-    })
-
-    # Create concern/symptom nodes
-    for concern in concerns:
-        run_write("""
-            MERGE (sy:Symptom {name: $concern})
-            WITH sy
-            MATCH (ci:CheckIn {key: $key})
-            MERGE (ci)-[:DETECTED]->(sy)
-            WITH sy
-            MATCH (s:Senior {phone: $phone})
-            MERGE (s)-[:REPORTED]->(sy)
-        """, {"concern": concern, "key": checkin_key, "phone": senior_phone})
-
-    # Create service request nodes
-    for svc in service_requests:
-        run_write("""
-            MERGE (sv:Service {type: $type})
-            SET sv.label = $label
-            WITH sv
-            MATCH (ci:CheckIn {key: $key})
-            MERGE (ci)-[:REQUESTED]->(sv)
-            WITH sv
-            MATCH (s:Senior {phone: $phone})
-            MERGE (s)-[:NEEDS]->(sv)
-        """, {"type": svc["type"], "label": svc.get("label", ""), "key": checkin_key, "phone": senior_phone})
-
-    return checkin_key
-
-
-def get_checkins(senior_phone: str) -> list[dict]:
-    """Get check-ins for a senior."""
-    results = run_query("""
-        MATCH (s:Senior {phone: $phone})-[:CHECKED_IN]->(ci:CheckIn)
+def get_checkins(phone: str) -> list[dict]:
+    return run_query(f"""
+        MATCH (s:Senior {{phone: $phone}})-[:CHECKED_IN]->(ci:CheckIn)
         OPTIONAL MATCH (ci)-[:DETECTED]->(sy:Symptom)
-        OPTIONAL MATCH (ci)-[:REQUESTED]->(sv:Service)
-        RETURN ci.key AS key, ci.call_id AS call_id, ci.timestamp AS timestamp,
-               ci.transcript AS transcript, ci.mood AS mood,
-               ci.wellness_score AS wellness_score, ci.medication_taken AS medication_taken,
-               ci.summary AS summary,
-               collect(DISTINCT sy.name) AS concerns,
-               collect(DISTINCT {type: sv.type, label: sv.label}) AS service_requests
-        ORDER BY ci.timestamp DESC
-    """, {"phone": senior_phone})
-
-    checkins = []
-    for r in results:
-        svcs = [s for s in r["service_requests"] if s.get("type")]
-        checkins.append({
-            "senior_phone": senior_phone,
-            "call_id": r["call_id"], "timestamp": r["timestamp"],
-            "transcript": r["transcript"] or "", "mood": r["mood"] or "",
-            "wellness_score": r["wellness_score"] or 0,
-            "medication_taken": r["medication_taken"],
-            "concerns": r["concerns"], "service_requests": svcs,
-            "summary": r["summary"] or "",
-        })
-    return checkins
-
-
-def get_all_checkins() -> list[dict]:
-    """Get all check-ins across all seniors."""
-    results = run_query("""
-        MATCH (s:Senior)-[:CHECKED_IN]->(ci:CheckIn)
-        RETURN s.phone AS senior_phone, ci.call_id AS call_id,
-               ci.timestamp AS timestamp, ci.mood AS mood,
-               ci.wellness_score AS wellness_score, ci.medication_taken AS medication_taken,
-               ci.summary AS summary
-        ORDER BY ci.timestamp DESC
-        LIMIT 100
-    """)
-    return [dict(r) for r in results]
+        WITH s, ci, collect(sy.name) AS symptoms
+        RETURN {_CHECKIN_FIELDS}, symptoms ORDER BY timestamp DESC
+    """, phone=phone)
 
 
 def get_latest_checkins() -> list[dict]:
-    """Get the latest check-in per senior."""
-    results = run_query("""
-        MATCH (s:Senior)-[:CHECKED_IN]->(ci:CheckIn)
-        WITH s, ci ORDER BY ci.timestamp DESC
-        WITH s, collect(ci)[0] AS latest
-        RETURN s.phone AS senior_phone, s.name AS senior_name,
-               latest.mood AS mood, latest.wellness_score AS wellness_score,
-               latest.medication_taken AS medication_taken,
-               latest.timestamp AS timestamp, latest.summary AS summary
+    return run_query(f"""
+        MATCH (s:Senior)-[:CHECKED_IN]->(each:CheckIn)
+        WITH s, each ORDER BY each.timestamp DESC
+        WITH s, head(collect(each)) AS ci
+        RETURN {_CHECKIN_FIELDS} ORDER BY senior_name
     """)
-    return [dict(r) for r in results]
 
 
-# ── Alerts ──
-
-def store_alert(alert_id: str, senior_phone: str, senior_name: str,
-                timestamp: str, alert_type: str, severity: str,
-                message: str) -> None:
-    """Store an alert and link to senior. MERGE on id avoids duplicate nodes if the same id is stored twice."""
-    run_write("""
-        MATCH (s:Senior {phone: $phone})
-        MERGE (a:Alert {id: $id})
-        ON CREATE SET
-            a.timestamp = $timestamp, a.alert_type = $type,
-            a.severity = $severity, a.message = $message, a.acknowledged = false,
-            a.senior_name = $senior_name
-        MERGE (s)-[:HAS_ALERT]->(a)
-    """, {
-        "phone": senior_phone, "id": alert_id, "timestamp": timestamp,
-        "type": alert_type, "severity": severity, "message": message,
-        "senior_name": senior_name,
-    })
-
-
-def _severity_rank(severity: str | None) -> int:
-    return {"critical": 0, "high": 1, "medium": 2, "low": 3}.get((severity or "").lower(), 99)
-
-
-def _alert_ts_sort_value(ts: str | None) -> float:
-    if not ts:
-        return 0.0
-    try:
-        s = ts.replace("Z", "+00:00") if ts.endswith("Z") else ts
-        return datetime.fromisoformat(s).timestamp()
-    except Exception:
-        return 0.0
-
-
-def dedupe_alerts() -> dict[str, int]:
-    """Remove duplicate :Alert nodes per (senior phone, message).
-
-    Keeps one alert per group: highest severity, then newest timestamp, then unacknowledged over acknowledged.
-    """
-    rows = run_query("""
-        MATCH (s:Senior)-[:HAS_ALERT]->(a:Alert)
-        RETURN s.phone AS senior_phone, a.id AS id, a.message AS message,
-               a.timestamp AS timestamp, a.severity AS severity, a.acknowledged AS acknowledged
+def get_alerts() -> list[dict]:
+    return run_query("""
+        MATCH (s:Senior)-[:CHECKED_IN]->(:CheckIn)-[:TRIGGERED]->(a:Alert)
+        RETURN a.id AS id, s.phone AS senior_phone, s.name AS senior_name, a.timestamp AS timestamp,
+               a.alert_type AS alert_type, a.severity AS severity, a.message AS message
+        ORDER BY CASE a.severity WHEN 'critical' THEN 0 WHEN 'high' THEN 1 ELSE 2 END, senior_name, id
     """)
-    groups: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
-    for r in rows:
-        msg = r.get("message") or ""
-        groups[(r["senior_phone"], msg)].append(r)
-
-    to_delete: list[str] = []
-    for _key, items in groups.items():
-        if len(items) <= 1:
-            continue
-        items.sort(key=lambda x: (
-            _severity_rank(x.get("severity")),
-            -_alert_ts_sort_value(x.get("timestamp")),
-            1 if x.get("acknowledged") else 0,
-            x.get("id") or "",
-        ))
-        for x in items[1:]:
-            to_delete.append(x["id"])
-
-    if to_delete:
-        run_write("""
-            MATCH (a:Alert)
-            WHERE a.id IN $ids
-            DETACH DELETE a
-        """, {"ids": to_delete})
-
-    merged = sum(1 for v in groups.values() if len(v) > 1)
-    return {"duplicate_groups": merged, "alerts_removed": len(to_delete)}
 
 
-def get_alerts(acknowledged: bool = False) -> list[dict]:
-    """Get alerts, optionally including acknowledged ones."""
-    if acknowledged:
-        query = """
-            MATCH (s:Senior)-[:HAS_ALERT]->(a:Alert)
-            RETURN a.id AS id, s.phone AS senior_phone, a.senior_name AS senior_name,
-                   a.timestamp AS timestamp, a.alert_type AS alert_type,
-                   a.severity AS severity, a.message AS message, a.acknowledged AS acknowledged
-            ORDER BY CASE toLower(a.severity)
-                     WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3
-                     ELSE 99 END ASC, a.timestamp DESC
-        """
-    else:
-        query = """
-            MATCH (s:Senior)-[:HAS_ALERT]->(a:Alert)
-            WHERE a.acknowledged = false
-            RETURN a.id AS id, s.phone AS senior_phone, a.senior_name AS senior_name,
-                   a.timestamp AS timestamp, a.alert_type AS alert_type,
-                   a.severity AS severity, a.message AS message, a.acknowledged AS acknowledged
-            ORDER BY CASE toLower(a.severity)
-                     WHEN 'critical' THEN 0 WHEN 'high' THEN 1 WHEN 'medium' THEN 2 WHEN 'low' THEN 3
-                     ELSE 99 END ASC, a.timestamp DESC
-        """
-    return [dict(r) for r in run_query(query)]
-
-
-def acknowledge_alert(alert_id: str) -> dict | None:
-    """Mark an alert as acknowledged."""
-    results = run_query("MATCH (a:Alert {id: $id}) RETURN a", {"id": alert_id})
-    if not results:
-        return None
-    run_write("MATCH (a:Alert {id: $id}) SET a.acknowledged = true", {"id": alert_id})
-    return {"id": alert_id, "acknowledged": True}
-
-
-# ── Graph Intelligence Queries ──
-
-def find_drug_interactions(senior_phone: str) -> list[dict]:
-    """Find potential drug interactions for a senior's medications."""
+def get_stats() -> dict:
     return run_query("""
-        MATCH (s:Senior {phone: $phone})-[:TAKES]->(m1:Medication)
-        MATCH (m1)-[:INTERACTS_WITH]-(m2:Medication)
-        WHERE (s)-[:TAKES]->(m2)
-        RETURN m1.name AS drug1, m2.name AS drug2,
-               m1.name + ' ↔ ' + m2.name AS interaction
-    """, {"phone": senior_phone})
+        MATCH (n:CareGraph)
+        WITH count(n) AS nodes, sum(CASE WHEN n:Senior THEN 1 ELSE 0 END) AS seniors,
+             sum(CASE WHEN n:Doctor THEN 1 ELSE 0 END) AS doctors,
+             sum(CASE WHEN n:Medication THEN 1 ELSE 0 END) AS medications,
+             sum(CASE WHEN n:Clinic THEN 1 ELSE 0 END) AS clinics,
+             sum(CASE WHEN n:Alert THEN 1 ELSE 0 END) AS alerts
+        CALL () { MATCH (:CareGraph)-[r]->(:CareGraph) RETURN count(r) AS edges }
+        RETURN nodes, edges, seniors, doctors, medications, clinics, alerts
+    """)[0]
 
 
-def find_similar_symptoms(senior_phone: str) -> list[dict]:
-    """Find other seniors who reported similar symptoms."""
+# ── Graph intelligence ──
+
+def find_drug_interactions(phone: str) -> list[dict]:
     return run_query("""
-        MATCH (s1:Senior {phone: $phone})-[:REPORTED]->(sy:Symptom)<-[:REPORTED]-(s2:Senior)
-        WHERE s1 <> s2
-        RETURN sy.name AS symptom, s2.name AS other_senior, s2.phone AS other_phone
-    """, {"phone": senior_phone})
+        MATCH (s:Senior {phone: $phone})-[:TAKES]->(a:Medication)-[i:INTERACTS_WITH]->(b:Medication)
+        WHERE (s)-[:TAKES]->(b)
+        RETURN a.name AS drug1, b.name AS drug2, i.description AS note ORDER BY drug1, drug2
+    """, phone=phone)
 
 
-def find_medication_side_effects(senior_phone: str) -> list[dict]:
-    """Check if reported symptoms match known medication side effects."""
+def find_side_effects(phone: str) -> list[dict]:
     return run_query("""
         MATCH (s:Senior {phone: $phone})-[:TAKES]->(m:Medication)-[:SIDE_EFFECT]->(sy:Symptom)
         WHERE (s)-[:REPORTED]->(sy)
-        RETURN m.name AS medication, sy.name AS symptom,
-               'Reported symptom may be a side effect of ' + m.name AS insight
-    """, {"phone": senior_phone})
+        RETURN m.name AS medication, sy.name AS symptom ORDER BY symptom, medication
+    """, phone=phone)
 
 
-def get_care_network(senior_phone: str) -> dict:
-    """Get the full care network graph for a senior (for visualization)."""
-    nodes = []
-    edges = []
+def find_similar_symptoms(phone: str) -> list[dict]:
+    return run_query("""
+        MATCH (:Senior {phone: $phone})-[:REPORTED]->(sy:Symptom)<-[:REPORTED]-(other:Senior)
+        RETURN sy.name AS symptom, other.name AS other_senior, other.phone AS other_phone
+        ORDER BY symptom, other_senior
+    """, phone=phone)
 
-    # Senior + medications
-    results = run_query("""
+
+def find_conditions(phone: str) -> list[dict]:
+    return run_query("""
+        MATCH (:Senior {phone: $phone})-[:REPORTED]->(sy:Symptom)-[:SUGGESTS]->(c:Condition)
+        RETURN c.name AS condition, collect(DISTINCT sy.name) AS symptoms ORDER BY condition
+    """, phone=phone)
+
+
+def find_doctors(phone: str) -> list[dict]:
+    return run_query("""
+        MATCH (:Senior {phone: $phone})-[:REPORTED]->(:Symptom)-[:SUGGESTS]->(c:Condition)
+              <-[:CAN_TREAT]-(d:Doctor)-[:PRACTICES_AT]->(cl:Clinic)
+        RETURN d.name AS name, d.specialty AS specialty, d.phone AS phone, d.rating AS rating,
+               d.senior_care AS senior_care, cl.name AS clinic, cl.city AS city,
+               collect(DISTINCT c.name) AS conditions
+        ORDER BY senior_care DESC, rating DESC, name LIMIT 10
+    """, phone=phone)
+
+
+def trace_symptoms(phone: str, symptoms: list[str]) -> dict:
+    """What the graph knows about these symptoms for this senior. Reads only."""
+    rows = run_query("""
         MATCH (s:Senior {phone: $phone})
-        OPTIONAL MATCH (s)-[:TAKES]->(m:Medication)
-        OPTIONAL MATCH (s)-[:HAS_CONTACT]->(f:FamilyMember)
-        OPTIONAL MATCH (s)-[:REPORTED]->(sy:Symptom)
-        OPTIONAL MATCH (s)-[:NEEDS]->(sv:Service)
-        RETURN s, collect(DISTINCT m) AS meds, collect(DISTINCT f) AS contacts,
-               collect(DISTINCT sy) AS symptoms, collect(DISTINCT sv) AS services
-    """, {"phone": senior_phone})
-
-    if not results:
-        return {"nodes": [], "edges": []}
-
-    r = results[0]
-    senior_node = dict(r["s"])
-    nodes.append({"id": senior_phone, "label": senior_node.get("name", ""), "type": "Senior"})
-
-    for m in r["meds"]:
-        md = dict(m)
-        nodes.append({"id": f"med_{md['name']}", "label": md["name"], "type": "Medication"})
-        edges.append({"from": senior_phone, "to": f"med_{md['name']}", "label": "TAKES"})
-
-    for f in r["contacts"]:
-        fd = dict(f)
-        nodes.append({"id": f"fam_{fd.get('phone','')}", "label": fd.get("name", ""), "type": "FamilyMember"})
-        edges.append({"from": senior_phone, "to": f"fam_{fd.get('phone','')}", "label": "HAS_CONTACT"})
-
-    for sy in r["symptoms"]:
-        sd = dict(sy)
-        nodes.append({"id": f"sym_{sd['name']}", "label": sd["name"], "type": "Symptom"})
-        edges.append({"from": senior_phone, "to": f"sym_{sd['name']}", "label": "REPORTED"})
-
-    for sv in r["services"]:
-        svd = dict(sv)
-        nodes.append({"id": f"svc_{svd.get('type','')}", "label": svd.get("label", svd.get("type", "")), "type": "Service"})
-        edges.append({"from": senior_phone, "to": f"svc_{svd.get('type','')}", "label": "NEEDS"})
-
-    return {"nodes": nodes, "edges": edges}
+        UNWIND $symptoms AS name
+        MATCH (sy:Symptom {name: name})
+        RETURN name AS symptom,
+               [(s)-[:TAKES]->(m:Medication)-[:SIDE_EFFECT]->(sy) | m.name] AS medications,
+               [(sy)-[:SUGGESTS]->(c:Condition) | {name: c.name, doctors:
+                   [(c)<-[:CAN_TREAT]-(d:Doctor) | d {.name, .specialty, .rating, .senior_care}]
+               }] AS conditions
+    """, phone=phone, symptoms=symptoms)
+    return build_trace(rows)
 
 
-def get_seniors_by_symptom(symptom: str) -> list[dict]:
-    """Find all seniors who reported a specific symptom."""
-    return run_query("""
-        MATCH (s:Senior)-[:REPORTED]->(sy:Symptom {name: $symptom})
-        RETURN s.name AS name, s.phone AS phone
-    """, {"symptom": symptom})
+def build_trace(rows: list[dict]) -> dict:
+    """Shape symptom rows into matches, keeping the best two doctors per condition."""
+    side_effects, conditions, doctors = [], [], []
+    for row in rows:
+        symptom = row["symptom"]
+        side_effects += [{"medication": m, "symptom": symptom} for m in sorted(row["medications"])]
+        for condition in sorted(row["conditions"], key=lambda c: c["name"]):
+            conditions.append({"symptom": symptom, "condition": condition["name"]})
+            best = sorted(condition["doctors"],
+                          key=lambda d: (not d["senior_care"], -d["rating"], d["name"]))[:2]
+            doctors += [{"name": d["name"], "specialty": d["specialty"], "condition": condition["name"]}
+                        for d in best]
+    unique = {(d["name"], d["condition"]): d for d in doctors}
+    return {"side_effects": side_effects, "conditions": conditions, "doctors": list(unique.values())}
 
 
-def get_seniors_by_medication(medication: str) -> list[dict]:
-    """Find all seniors taking a specific medication."""
-    return run_query("""
-        MATCH (s:Senior)-[:TAKES]->(m:Medication {name: $med})
-        RETURN s.name AS name, s.phone AS phone
-    """, {"med": medication})
+def search_seniors(label: str, text: str) -> list[dict]:
+    """Seniors linked to a Symptom or Medication whose name contains `text`."""
+    relation = {"Symptom": "REPORTED", "Medication": "TAKES"}[label]
+    return run_query(f"""
+        MATCH (s:Senior)-[:{relation}]->(n:{label}) WHERE toLower(n.name) CONTAINS toLower($text)
+        RETURN s.name AS name, s.phone AS phone, collect(DISTINCT n.name) AS matched ORDER BY name
+    """, text=text)
 
 
-# ── Drug Interaction Knowledge ──
+# ── Graphs to draw ──
 
-def add_drug_interaction(drug1: str, drug2: str, description: str = "") -> None:
-    """Add a known drug interaction to the graph."""
-    run_write("""
-        MERGE (m1:Medication {name: $drug1})
-        MERGE (m2:Medication {name: $drug2})
-        MERGE (m1)-[:INTERACTS_WITH {description: $desc}]->(m2)
-    """, {"drug1": drug1, "drug2": drug2, "desc": description})
+def _node(kind: str, name: str, label: str | None = None) -> dict:
+    return {"id": f"{kind}:{name}", "label": label or name, "type": kind}
 
 
-def add_side_effect(medication: str, symptom: str) -> None:
-    """Add a known side effect to the graph."""
-    run_write("""
-        MERGE (m:Medication {name: $med})
-        MERGE (sy:Symptom {name: $symptom})
-        MERGE (m)-[:SIDE_EFFECT]->(sy)
-    """, {"med": medication, "symptom": symptom})
+def _edge(source: dict, target: dict, label: str) -> dict:
+    return {"from": source["id"], "to": target["id"], "label": label}
 
 
-def add_symptom_condition(symptom: str, condition: str) -> None:
-    """Add symptom-condition relationship to the graph."""
-    run_write("""
-        MERGE (sy:Symptom {name: $symptom})
-        MERGE (c:Condition {name: $condition})
-        MERGE (sy)-[:SUGGESTS]->(c)
-    """, {"symptom": symptom, "condition": condition})
+def _graph(edges: list[tuple[dict, dict, str]], root: dict) -> dict:
+    nodes = {root["id"]: root}
+    unique = {}
+    for source, target, label in edges:
+        nodes[source["id"]], nodes[target["id"]] = source, target
+        edge = _edge(source, target, label)
+        unique[(edge["from"], edge["to"], label)] = edge
+    return {"nodes": list(nodes.values()), "edges": list(unique.values())}
+
+
+def get_care_network(phone: str) -> dict | None:
+    """The senior, what they take, what they reported, and how the two connect."""
+    rows = run_query("""
+        MATCH (s:Senior {phone: $phone})
+        RETURN s.name AS name,
+               [(s)-[:TAKES]->(m:Medication) | m.name] AS medications,
+               [(s)-[:HAS_CONTACT]->(f:FamilyMember) | f.name] AS contacts,
+               [(s)-[:REPORTED]->(sy:Symptom) | sy.name] AS symptoms,
+               [(s)-[:NEEDS]->(sv:Service) | sv.label] AS services,
+               [(s)-[:TAKES]->(m)-[:SIDE_EFFECT]->(sy) WHERE (s)-[:REPORTED]->(sy) | [m.name, sy.name]]
+                   AS side_effects,
+               [(s)-[:TAKES]->(a)-[:INTERACTS_WITH]->(b) WHERE (s)-[:TAKES]->(b) | [a.name, b.name]]
+                   AS interactions,
+               [(s)-[:REPORTED]->(sy)-[:SUGGESTS]->(c) | [sy.name, c.name]] AS conditions
+    """, phone=phone)
+    if not rows:
+        return None
+    row = rows[0]
+    senior = _node("Senior", phone, row["name"])
+    edges = [(senior, _node(kind, name), relation)
+             for kind, relation, key in (("Medication", "TAKES", "medications"),
+                                         ("FamilyMember", "HAS_CONTACT", "contacts"),
+                                         ("Symptom", "REPORTED", "symptoms"),
+                                         ("Service", "NEEDS", "services"))
+             for name in sorted(row[key])]
+    edges += [(_node(kind_a, a), _node(kind_b, b), relation)
+              for kind_a, relation, kind_b, key in (
+                  ("Medication", "SIDE_EFFECT", "Symptom", "side_effects"),
+                  ("Medication", "INTERACTS_WITH", "Medication", "interactions"),
+                  ("Symptom", "SUGGESTS", "Condition", "conditions"))
+              for a, b in sorted(row[key])]
+    return _graph(edges, senior)
+
+
+def get_doctors_network(phone: str) -> dict | None:
+    """Senior → symptoms → conditions → doctors → clinics."""
+    senior = get_senior(phone)
+    if not senior:
+        return None
+    rows = run_query("""
+        MATCH (:Senior {phone: $phone})-[:REPORTED]->(sy:Symptom)-[:SUGGESTS]->(c:Condition)
+              <-[:CAN_TREAT]-(d:Doctor)-[:PRACTICES_AT]->(cl:Clinic)
+        RETURN sy.name AS symptom, c.name AS condition, d.name AS doctor, cl.name AS clinic
+        ORDER BY symptom, condition, doctor
+    """, phone=phone)
+    root = _node("Senior", phone, senior["name"])
+    edges = []
+    for row in rows:
+        symptom, condition = _node("Symptom", row["symptom"]), _node("Condition", row["condition"])
+        doctor, clinic = _node("Doctor", row["doctor"]), _node("Clinic", row["clinic"])
+        edges += [(root, symptom, "REPORTED"), (symptom, condition, "SUGGESTS"),
+                  (doctor, condition, "CAN_TREAT"), (doctor, clinic, "PRACTICES_AT")]
+    return _graph(edges, root)
+
+
+# ── Demo call limits ──
+
+def count_demo_call(day: str, visitor: str) -> dict:
+    """Count one demo call for this visitor and for the day. Atomic across servers."""
+    def work(tx):
+        return tx.run("""
+            MERGE (total:DemoUsage {key: $day}) ON CREATE SET total.calls = 0
+            MERGE (mine:DemoUsage {key: $day + ':' + $visitor}) ON CREATE SET mine.calls = 0
+            SET total.calls = total.calls + 1, mine.calls = mine.calls + 1
+            RETURN total.calls AS today, mine.calls AS visitor
+        """, day=day, visitor=visitor).single().data()
+    return _with_session(lambda s: s.execute_write(work))
+
+
+def count_result_request(ticket_id: str) -> int:
+    """How many times this call's result has been asked for, including now."""
+    def work(tx):
+        return tx.run("""
+            MERGE (ticket:DemoUsage {key: 'ticket:' + $id}) ON CREATE SET ticket.calls = 0
+            SET ticket.calls = ticket.calls + 1
+            RETURN ticket.calls AS used
+        """, id=ticket_id).single()["used"]
+    return _with_session(lambda s: s.execute_write(work))
+
+
+# ── Daily rebuild ──
+
+_CONSTRAINTS = [
+    f"CREATE CONSTRAINT IF NOT EXISTS FOR (n:{label}) REQUIRE n.{key} IS UNIQUE"
+    for label, key in (("Senior", "phone"), ("Medication", "name"), ("Symptom", "name"),
+                       ("Condition", "name"), ("Service", "type"), ("CheckIn", "key"), ("Alert", "id"),
+                       ("Doctor", "name"), ("Clinic", "name"), ("DemoUsage", "key"))
+]
+
+
+def reset_demo_graph(now: datetime | None = None) -> dict:
+    """Rebuild the demo graph from scratch in one transaction, so visitors never see it
+    half built. Also clears the demo-call counters."""
+    seniors = [{**{k: v for k, v in s.items() if k != "said"}} for s in demo_data.SENIORS]
+    checkins = demo_data.build_checkins(now)
+    alerts = [{**{k: v for k, v in a.items() if k != "notify"}, "checkin": c["key"]}
+              for c in checkins for a in c["alerts"]]
+    doctors = [{"name": name, "specialty": specialty, "clinic": clinic, "rating": rating,
+                "senior_care": senior_care, "conditions": conditions, "phone": f"+1415555{170 + i:04d}"}
+               for i, (name, specialty, clinic, rating, senior_care, conditions)
+               in enumerate(demo_data.DOCTORS)]
+    medications = sorted({m for s in seniors for m in s["medications"]})
+    conditions = sorted({c for _, c in demo_data.SYMPTOM_CONDITIONS})
+
+    steps: list[tuple[str, list]] = [
+        ("UNWIND $rows AS name CREATE (:CareGraph:Medication {name: name})", medications),
+        ("UNWIND $rows AS name CREATE (:CareGraph:Symptom {name: name})", list(SYMPTOMS)),
+        ("UNWIND $rows AS name CREATE (:CareGraph:Condition {name: name})", conditions),
+        ("UNWIND $rows AS r CREATE (:CareGraph:Service {type: r[0], label: r[1]})",
+         [[kind, label] for kind, (label, _) in SERVICES.items()]),
+        ("UNWIND $rows AS r CREATE (:CareGraph:Clinic {name: r[0], city: r[1]})",
+         [list(item) for item in demo_data.CLINICS.items()]),
+        ("""UNWIND $rows AS r MATCH (a:Medication {name: r[0]}), (b:Medication {name: r[1]})
+            CREATE (a)-[:INTERACTS_WITH {description: r[2]}]->(b)""",
+         [list(r) for r in demo_data.DRUG_INTERACTIONS]),
+        ("""UNWIND $rows AS r MATCH (m:Medication {name: r[0]}), (sy:Symptom {name: r[1]})
+            CREATE (m)-[:SIDE_EFFECT]->(sy)""", [list(r) for r in demo_data.SIDE_EFFECTS]),
+        ("""UNWIND $rows AS r MATCH (sy:Symptom {name: r[0]}), (c:Condition {name: r[1]})
+            CREATE (sy)-[:SUGGESTS]->(c)""", [list(r) for r in demo_data.SYMPTOM_CONDITIONS]),
+        ("""UNWIND $rows AS r MATCH (cl:Clinic {name: r.clinic})
+            CREATE (d:CareGraph:Doctor {name: r.name, specialty: r.specialty, rating: r.rating,
+                                        senior_care: r.senior_care, phone: r.phone})-[:PRACTICES_AT]->(cl)
+            WITH d, r UNWIND r.conditions AS condition
+            MATCH (c:Condition {name: condition}) CREATE (d)-[:CAN_TREAT]->(c)""", doctors),
+        ("""UNWIND $rows AS r
+            CREATE (s:CareGraph:Senior {name: r.name, phone: r.phone, notes: r.notes,
+                                        checkin_schedule: r.checkin_schedule})
+            FOREACH (f IN r.emergency_contacts | CREATE (s)-[:HAS_CONTACT]->
+                (:CareGraph:FamilyMember {name: f.name, phone: f.phone, relation: f.relation}))
+            WITH s, r UNWIND range(0, size(r.medications) - 1) AS i
+            MATCH (m:Medication {name: r.medications[i]}) CREATE (s)-[:TAKES {position: i}]->(m)""", seniors),
+        ("""UNWIND $rows AS r MATCH (s:Senior {phone: r.senior_phone})
+            CREATE (s)-[:CHECKED_IN]->(ci:CareGraph:CheckIn {
+                key: r.key, timestamp: r.timestamp, transcript: r.transcript, mood: r.mood,
+                wellness_score: r.wellness_score, medication_taken: r.medication_taken, summary: r.summary})
+            WITH s, ci, r
+            CALL (s, ci, r) {
+                UNWIND r.symptoms AS name MATCH (sy:Symptom {name: name})
+                CREATE (ci)-[:DETECTED]->(sy) MERGE (s)-[:REPORTED]->(sy)
+            }
+            CALL (s, ci, r) {
+                UNWIND r.service_requests AS request MATCH (sv:Service {type: request.type})
+                CREATE (ci)-[:REQUESTED]->(sv) MERGE (s)-[:NEEDS]->(sv)
+            }""", [{k: v for k, v in c.items() if k != "alerts"} for c in checkins]),
+        ("""UNWIND $rows AS r MATCH (ci:CheckIn {key: r.checkin})
+            CREATE (ci)-[:TRIGGERED]->(:CareGraph:Alert {
+                id: r.id, timestamp: r.timestamp, alert_type: r.alert_type,
+                severity: r.severity, message: r.message})""", alerts),
+    ]
+
+    def rebuild(tx):
+        tx.run("MATCH (n:CareGraph) DETACH DELETE n").consume()
+        tx.run("MATCH (n:DemoUsage) DELETE n").consume()
+        for query, rows in steps:
+            tx.run(query, rows=rows).consume()
+
+    def work(session):
+        for constraint in _CONSTRAINTS:
+            session.run(constraint).consume()
+        session.execute_write(rebuild)
+
+    _with_session(work, force=True)
+    return {"seniors": len(seniors), "checkins": len(checkins), "alerts": len(alerts),
+            "doctors": len(doctors)}

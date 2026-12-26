@@ -1,0 +1,5121 @@
+{
+ "built_on": "2026-12-26",
+ "responses": {
+  "/api/seniors": [
+   {
+    "name": "Anne Patel",
+    "phone": "+14155550107",
+    "checkin_schedule": "08:15",
+    "notes": "Type 2 diabetes. Finished glucose monitor training last month.",
+    "medications": [
+     "Insulin glargine 24 units",
+     "Metformin 500mg",
+     "Empagliflozin 10mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Sanjay Patel",
+      "phone": "+14155550157",
+      "relation": "husband"
+     }
+    ]
+   },
+   {
+    "name": "Dorothy Williams",
+    "phone": "+14155550103",
+    "checkin_schedule": "08:30",
+    "notes": "Mild mobility issues, uses a walker. Retired piano teacher.",
+    "medications": [
+     "Levothyroxine 50mcg",
+     "Omeprazole 20mg",
+     "Lisinopril 10mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "James Williams",
+      "phone": "+14155550153",
+      "relation": "son"
+     }
+    ]
+   },
+   {
+    "name": "Eleanor Price",
+    "phone": "+14155550112",
+    "checkin_schedule": "10:30",
+    "notes": "Diabetic neuropathy. Prefers morning calls.",
+    "medications": [
+     "Gabapentin 300mg",
+     "Acetaminophen 500mg PRN"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Marcus Price",
+      "phone": "+14155550162",
+      "relation": "son"
+     }
+    ]
+   },
+   {
+    "name": "George Foster",
+    "phone": "+14155550108",
+    "checkin_schedule": "10:15",
+    "notes": "Parkinson's, with freezing episodes. Lives with his wife Helen.",
+    "medications": [
+     "Levodopa/Carbidopa 25/100mg",
+     "Rasagiline 1mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Helen Foster",
+      "phone": "+14155550158",
+      "relation": "wife"
+     }
+    ]
+   },
+   {
+    "name": "Harold Mills",
+    "phone": "+14155550106",
+    "checkin_schedule": "07:45",
+    "notes": "Heart failure. Keeps a daily weight chart on the fridge.",
+    "medications": [
+     "Digoxin 0.125mg",
+     "Furosemide 40mg",
+     "Spironolactone 25mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Peter Mills",
+      "phone": "+14155550156",
+      "relation": "son"
+     }
+    ]
+   },
+   {
+    "name": "James O'Connor",
+    "phone": "+14155550104",
+    "checkin_schedule": "08:00",
+    "notes": "Atrial fibrillation. INR checked monthly at the clinic. Follows baseball.",
+    "medications": [
+     "Warfarin 5mg",
+     "Metoprolol 25mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Moira O'Connor",
+      "phone": "+14155550154",
+      "relation": "daughter"
+     }
+    ]
+   },
+   {
+    "name": "Linda Park",
+    "phone": "+14155550105",
+    "checkin_schedule": "09:30",
+    "notes": "COPD, uses a rescue inhaler. Pulmonary rehab on Tuesdays.",
+    "medications": [
+     "Albuterol HFA 90mcg",
+     "Fluticasone 250mcg",
+     "Tiotropium 18mcg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Kevin Park",
+      "phone": "+14155550155",
+      "relation": "son"
+     }
+    ]
+   },
+   {
+    "name": "Margaret Johnson",
+    "phone": "+14155550101",
+    "checkin_schedule": "09:00",
+    "notes": "Lives alone. Daughter Sarah visits at weekends. Loves crosswords.",
+    "medications": [
+     "Metformin 500mg",
+     "Lisinopril 10mg",
+     "Aspirin 81mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Sarah Johnson",
+      "phone": "+14155550151",
+      "relation": "daughter"
+     }
+    ]
+   },
+   {
+    "name": "Patricia Nguyen",
+    "phone": "+14155550111",
+    "checkin_schedule": "08:45",
+    "notes": "Recovering from a stroke last year. Speech therapy is going well.",
+    "medications": [
+     "Aspirin 81mg",
+     "Clopidogrel 75mg",
+     "Atorvastatin 40mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Linh Nguyen",
+      "phone": "+14155550161",
+      "relation": "daughter"
+     }
+    ]
+   },
+   {
+    "name": "Robert Chen",
+    "phone": "+14155550102",
+    "checkin_schedule": "10:00",
+    "notes": "Recently widowed. Enjoys gardening; proud of his tomatoes.",
+    "medications": [
+     "Amlodipine 5mg",
+     "Atorvastatin 20mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "David Chen",
+      "phone": "+14155550152",
+      "relation": "son"
+     }
+    ]
+   },
+   {
+    "name": "Ruth Okonkwo",
+    "phone": "+14155550109",
+    "checkin_schedule": "11:00",
+    "notes": "Anxiety and insomnia. Sees a therapist every other week.",
+    "medications": [
+     "Sertraline 50mg",
+     "Trazodone 50mg",
+     "Buspirone 10mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Chioma Okonkwo",
+      "phone": "+14155550159",
+      "relation": "niece"
+     }
+    ]
+   },
+   {
+    "name": "Samuel Rivera",
+    "phone": "+14155550113",
+    "checkin_schedule": "07:30",
+    "notes": "Asthma. Sulfa allergy noted in his chart.",
+    "medications": [
+     "Prednisone 10mg",
+     "Montelukast 10mg",
+     "Albuterol HFA 90mcg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Elena Rivera",
+      "phone": "+14155550163",
+      "relation": "wife"
+     }
+    ]
+   },
+   {
+    "name": "Walter Kim",
+    "phone": "+14155550110",
+    "checkin_schedule": "09:45",
+    "notes": "Osteoarthritis, uses a cane. Plays chess on Thursdays.",
+    "medications": [
+     "Ibuprofen 400mg PRN",
+     "Omeprazole 20mg",
+     "Lisinopril 10mg"
+    ],
+    "emergency_contacts": [
+     {
+      "name": "Min-Ji Kim",
+      "phone": "+14155550160",
+      "relation": "daughter"
+     }
+    ]
+   }
+  ],
+  "/api/checkins/latest": [
+   {
+    "key": "+14155550107:day-0",
+    "senior_phone": "+14155550107",
+    "senior_name": "Anne Patel",
+    "timestamp": "2026-12-26T05:00:21.504223+00:00",
+    "transcript": "Good, thank you! My numbers are better and I took everything.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken."
+   },
+   {
+    "key": "+14155550103:day-0",
+    "senior_phone": "+14155550103",
+    "senior_name": "Dorothy Williams",
+    "timestamp": "2026-12-26T05:28:21.504223+00:00",
+    "transcript": "I've been dizzy all day, mostly when I stand up. Yes, I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: dizziness."
+   },
+   {
+    "key": "+14155550112:day-0",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-26T04:25:21.504223+00:00",
+    "transcript": "I'm so groggy this morning. I haven't taken my pills yet.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": false,
+    "summary": "Mood: neutral. Medications not taken. Symptoms: drowsiness."
+   },
+   {
+    "key": "+14155550108:day-0",
+    "senior_phone": "+14155550108",
+    "senior_name": "George Foster",
+    "timestamp": "2026-12-26T04:53:21.504223+00:00",
+    "transcript": "My hands are more shaky than usual. Helen made sure I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: tremor."
+   },
+   {
+    "key": "+14155550106:day-0",
+    "senior_phone": "+14155550106",
+    "senior_name": "Harold Mills",
+    "timestamp": "2026-12-26T05:07:21.504223+00:00",
+    "transcript": "My ankles are swollen again and I'm a bit dizzy. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 4,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: dizziness, swelling."
+   },
+   {
+    "key": "+14155550104:day-0",
+    "senior_phone": "+14155550104",
+    "senior_name": "James O'Connor",
+    "timestamp": "2026-12-26T05:21:21.504223+00:00",
+    "transcript": "I'm okay, but I keep finding bruises on my arms. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: bruising."
+   },
+   {
+    "key": "+14155550105:day-0",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-26T05:14:21.504223+00:00",
+    "transcript": "I get short of breath when I walk to the mailbox. I used my inhaler and took my meds.",
+    "mood": "concerning",
+    "wellness_score": 3,
+    "medication_taken": true,
+    "summary": "Mood: concerning. Medications taken. Symptoms: shortness of breath."
+   },
+   {
+    "key": "+14155550101:day-0",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-26T05:42:21.504223+00:00",
+    "transcript": "I fell getting out of the bath yesterday and my hip hurts. I forgot my pills this morning.",
+    "mood": "concerning",
+    "wellness_score": 3,
+    "medication_taken": false,
+    "summary": "Mood: concerning. Medications not taken. Symptoms: fall, pain."
+   },
+   {
+    "key": "+14155550111:day-0",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-26T04:32:21.504223+00:00",
+    "transcript": "I'm good, but I need a ride to my doctor visit on Friday. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Needs: Transportation, Doctor appointment."
+   },
+   {
+    "key": "+14155550102:day-0",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-26T05:35:21.504223+00:00",
+    "transcript": "I'm hungry, I can't cook much lately. I need help with the shower too. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Needs: Shower / bathing help, Food / meal help."
+   },
+   {
+    "key": "+14155550109:day-0",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-26T04:46:21.504223+00:00",
+    "transcript": "It's been a lonely week. I took my pills, but I miss having someone to talk to.",
+    "mood": "sad",
+    "wellness_score": 3,
+    "medication_taken": true,
+    "summary": "Mood: sad. Medications taken. Symptoms: loneliness. Needs: Companionship."
+   },
+   {
+    "key": "+14155550113:day-0",
+    "senior_phone": "+14155550113",
+    "senior_name": "Samuel Rivera",
+    "timestamp": "2026-12-26T04:18:21.504223+00:00",
+    "transcript": "Slept better, feeling good. I took my pills and used my inhaler.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken."
+   },
+   {
+    "key": "+14155550110:day-0",
+    "senior_phone": "+14155550110",
+    "senior_name": "Walter Kim",
+    "timestamp": "2026-12-26T04:39:21.504223+00:00",
+    "transcript": "Won my chess game, feeling great! I took my pills.",
+    "mood": "happy",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken."
+   }
+  ],
+  "/api/alerts": [
+   {
+    "id": "+14155550105:day-0:emergency",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-26T05:14:21.504223+00:00",
+    "alert_type": "emergency",
+    "severity": "critical",
+    "message": "Linda Park reported shortness of breath. Check on them now."
+   },
+   {
+    "id": "+14155550101:day-0:emergency",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-26T05:42:21.504223+00:00",
+    "alert_type": "emergency",
+    "severity": "critical",
+    "message": "Margaret Johnson reported a fall. Check on them now."
+   },
+   {
+    "id": "+14155550105:day-0:low_wellness",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-26T05:14:21.504223+00:00",
+    "alert_type": "low_wellness",
+    "severity": "high",
+    "message": "Linda Park is not doing well (wellness 3/10)."
+   },
+   {
+    "id": "+14155550101:day-0:low_wellness",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-26T05:42:21.504223+00:00",
+    "alert_type": "low_wellness",
+    "severity": "high",
+    "message": "Margaret Johnson is not doing well (wellness 3/10)."
+   },
+   {
+    "id": "+14155550109:day-0:low_wellness",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-26T04:46:21.504223+00:00",
+    "alert_type": "low_wellness",
+    "severity": "high",
+    "message": "Ruth Okonkwo is not doing well (wellness 3/10)."
+   },
+   {
+    "id": "+14155550103:day-0:side_effect_dizziness",
+    "senior_phone": "+14155550103",
+    "senior_name": "Dorothy Williams",
+    "timestamp": "2026-12-26T05:28:21.504223+00:00",
+    "alert_type": "side_effect_dizziness",
+    "severity": "medium",
+    "message": "Dorothy Williams's dizziness may be linked to Lisinopril 10mg. Worth raising with their doctor."
+   },
+   {
+    "id": "+14155550112:day-0:missed_medication",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-26T04:25:21.504223+00:00",
+    "alert_type": "missed_medication",
+    "severity": "medium",
+    "message": "Eleanor Price has not taken their medications today."
+   },
+   {
+    "id": "+14155550112:day-0:side_effect_drowsiness",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-26T04:25:21.504223+00:00",
+    "alert_type": "side_effect_drowsiness",
+    "severity": "medium",
+    "message": "Eleanor Price's drowsiness may be linked to Gabapentin 300mg. Worth raising with their doctor."
+   },
+   {
+    "id": "+14155550106:day-0:side_effect_dizziness",
+    "senior_phone": "+14155550106",
+    "senior_name": "Harold Mills",
+    "timestamp": "2026-12-26T05:07:21.504223+00:00",
+    "alert_type": "side_effect_dizziness",
+    "severity": "medium",
+    "message": "Harold Mills's dizziness may be linked to Furosemide 40mg. Worth raising with their doctor."
+   },
+   {
+    "id": "+14155550104:day-0:side_effect_bruising",
+    "senior_phone": "+14155550104",
+    "senior_name": "James O'Connor",
+    "timestamp": "2026-12-26T05:21:21.504223+00:00",
+    "alert_type": "side_effect_bruising",
+    "severity": "medium",
+    "message": "James O'Connor's bruising may be linked to Warfarin 5mg. Worth raising with their doctor."
+   },
+   {
+    "id": "+14155550101:day-0:missed_medication",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-26T05:42:21.504223+00:00",
+    "alert_type": "missed_medication",
+    "severity": "medium",
+    "message": "Margaret Johnson has not taken their medications today."
+   },
+   {
+    "id": "+14155550111:day-0:request_doctor_appointment",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-26T04:32:21.504223+00:00",
+    "alert_type": "request_doctor_appointment",
+    "severity": "medium",
+    "message": "Patricia Nguyen could use help: doctor appointment."
+   },
+   {
+    "id": "+14155550111:day-0:request_transportation",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-26T04:32:21.504223+00:00",
+    "alert_type": "request_transportation",
+    "severity": "medium",
+    "message": "Patricia Nguyen could use help: transportation."
+   },
+   {
+    "id": "+14155550102:day-0:request_food_order",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-26T05:35:21.504223+00:00",
+    "alert_type": "request_food_order",
+    "severity": "medium",
+    "message": "Robert Chen could use help: food / meal help."
+   },
+   {
+    "id": "+14155550102:day-0:request_shower_help",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-26T05:35:21.504223+00:00",
+    "alert_type": "request_shower_help",
+    "severity": "medium",
+    "message": "Robert Chen could use help: shower / bathing help."
+   },
+   {
+    "id": "+14155550109:day-0:loneliness",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-26T04:46:21.504223+00:00",
+    "alert_type": "loneliness",
+    "severity": "medium",
+    "message": "Ruth Okonkwo said they feel lonely."
+   }
+  ],
+  "/api/graph/stats": {
+   "nodes": 224,
+   "edges": 299,
+   "seniors": 13,
+   "doctors": 12,
+   "medications": 29,
+   "clinics": 6,
+   "alerts": 16
+  },
+  "/api/seniors/+14155550101": {
+   "name": "Margaret Johnson",
+   "phone": "+14155550101",
+   "checkin_schedule": "09:00",
+   "notes": "Lives alone. Daughter Sarah visits at weekends. Loves crosswords.",
+   "medications": [
+    "Metformin 500mg",
+    "Lisinopril 10mg",
+    "Aspirin 81mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Sarah Johnson",
+     "phone": "+14155550151",
+     "relation": "daughter"
+    }
+   ]
+  },
+  "/api/checkins/+14155550101": [
+   {
+    "key": "+14155550101:day-0",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-26T05:42:21.504223+00:00",
+    "transcript": "I fell getting out of the bath yesterday and my hip hurts. I forgot my pills this morning.",
+    "mood": "concerning",
+    "wellness_score": 3,
+    "medication_taken": false,
+    "summary": "Mood: concerning. Medications not taken. Symptoms: fall, pain.",
+    "symptoms": [
+     "fall",
+     "pain"
+    ]
+   },
+   {
+    "key": "+14155550101:day-1",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-25T05:42:21.504223+00:00",
+    "transcript": "A bit tired, but okay. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: fatigue.",
+    "symptoms": [
+     "fatigue"
+    ]
+   },
+   {
+    "key": "+14155550101:day-2",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-24T05:42:21.504223+00:00",
+    "transcript": "Pretty good. Yes, I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550101:day-3",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-23T05:42:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550101:day-4",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-22T05:42:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550101:day-5",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-21T05:42:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550101:day-6",
+    "senior_phone": "+14155550101",
+    "senior_name": "Margaret Johnson",
+    "timestamp": "2026-12-20T05:42:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550101": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550101",
+     "label": "Margaret Johnson",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Aspirin 81mg",
+     "label": "Aspirin 81mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Lisinopril 10mg",
+     "label": "Lisinopril 10mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Metformin 500mg",
+     "label": "Metformin 500mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Sarah Johnson",
+     "label": "Sarah Johnson",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:fall",
+     "label": "fall",
+     "type": "Symptom"
+    },
+    {
+     "id": "Symptom:fatigue",
+     "label": "fatigue",
+     "type": "Symptom"
+    },
+    {
+     "id": "Symptom:pain",
+     "label": "pain",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Fall risk",
+     "label": "Fall risk",
+     "type": "Condition"
+    },
+    {
+     "id": "Condition:Low blood sugar",
+     "label": "Low blood sugar",
+     "type": "Condition"
+    },
+    {
+     "id": "Condition:Chronic pain",
+     "label": "Chronic pain",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550101",
+     "to": "Medication:Aspirin 81mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550101",
+     "to": "Medication:Lisinopril 10mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550101",
+     "to": "Medication:Metformin 500mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550101",
+     "to": "FamilyMember:Sarah Johnson",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550101",
+     "to": "Symptom:fall",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Senior:+14155550101",
+     "to": "Symptom:fatigue",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Senior:+14155550101",
+     "to": "Symptom:pain",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Aspirin 81mg",
+     "to": "Medication:Lisinopril 10mg",
+     "label": "INTERACTS_WITH"
+    },
+    {
+     "from": "Medication:Metformin 500mg",
+     "to": "Medication:Lisinopril 10mg",
+     "label": "INTERACTS_WITH"
+    },
+    {
+     "from": "Symptom:fall",
+     "to": "Condition:Fall risk",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Symptom:fatigue",
+     "to": "Condition:Low blood sugar",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Symptom:pain",
+     "to": "Condition:Chronic pain",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550101": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550101",
+     "label": "Margaret Johnson",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:fall",
+     "label": "fall",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Fall risk",
+     "label": "Fall risk",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Juniper Vale",
+     "label": "Dr. Juniper Vale",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Lantern Hill Clinic",
+     "label": "Lantern Hill Clinic",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Orson Whitlow",
+     "label": "Dr. Orson Whitlow",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Quiet Harbor Health",
+     "label": "Quiet Harbor Health",
+     "type": "Clinic"
+    },
+    {
+     "id": "Symptom:fatigue",
+     "label": "fatigue",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Low blood sugar",
+     "label": "Low blood sugar",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Marigold Thackeray",
+     "label": "Dr. Marigold Thackeray",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Fern & Finch Family Practice",
+     "label": "Fern & Finch Family Practice",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Wren Halloway",
+     "label": "Dr. Wren Halloway",
+     "type": "Doctor"
+    },
+    {
+     "id": "Symptom:pain",
+     "label": "pain",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Chronic pain",
+     "label": "Chronic pain",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Caspian Rook",
+     "label": "Dr. Caspian Rook",
+     "type": "Doctor"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550101",
+     "to": "Symptom:fall",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:fall",
+     "to": "Condition:Fall risk",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Juniper Vale",
+     "to": "Condition:Fall risk",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Juniper Vale",
+     "to": "Clinic:Lantern Hill Clinic",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Condition:Fall risk",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Clinic:Quiet Harbor Health",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Senior:+14155550101",
+     "to": "Symptom:fatigue",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:fatigue",
+     "to": "Condition:Low blood sugar",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Condition:Low blood sugar",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Clinic:Fern & Finch Family Practice",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Wren Halloway",
+     "to": "Condition:Low blood sugar",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Wren Halloway",
+     "to": "Clinic:Fern & Finch Family Practice",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Senior:+14155550101",
+     "to": "Symptom:pain",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:pain",
+     "to": "Condition:Chronic pain",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Condition:Chronic pain",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Clinic:Lantern Hill Clinic",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Condition:Chronic pain",
+     "label": "CAN_TREAT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550101": [
+   {
+    "drug1": "Aspirin 81mg",
+    "drug2": "Lisinopril 10mg",
+    "note": "Aspirin can blunt lisinopril's effect, mostly at higher doses. Blood pressure is the thing to watch.",
+    "ai_explanation": null
+   },
+   {
+    "drug1": "Metformin 500mg",
+    "drug2": "Lisinopril 10mg",
+    "note": "Lisinopril can slightly strengthen metformin's effect on blood sugar. Kidney function matters for both.",
+    "ai_explanation": null
+   }
+  ],
+  "/api/graph/side-effects/+14155550101": [],
+  "/api/graph/similar-symptoms/+14155550101": [
+   {
+    "symptom": "pain",
+    "other_senior": "Eleanor Price",
+    "other_phone": "+14155550112"
+   },
+   {
+    "symptom": "pain",
+    "other_senior": "Walter Kim",
+    "other_phone": "+14155550110"
+   }
+  ],
+  "/api/graph/conditions/+14155550101": [
+   {
+    "condition": "Chronic pain",
+    "symptoms": [
+     "pain"
+    ]
+   },
+   {
+    "condition": "Fall risk",
+    "symptoms": [
+     "fall"
+    ]
+   },
+   {
+    "condition": "Low blood sugar",
+    "symptoms": [
+     "fatigue"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550101": [
+   {
+    "name": "Dr. Juniper Vale",
+    "specialty": "Geriatrics",
+    "phone": "+14155550170",
+    "rating": 4.9,
+    "senior_care": true,
+    "clinic": "Lantern Hill Clinic",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Fall risk"
+    ]
+   },
+   {
+    "name": "Dr. Marigold Thackeray",
+    "specialty": "Primary care",
+    "phone": "+14155550172",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Fern & Finch Family Practice",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Low blood sugar"
+    ]
+   },
+   {
+    "name": "Dr. Orson Whitlow",
+    "specialty": "Geriatrics",
+    "phone": "+14155550171",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Quiet Harbor Health",
+    "city": "Port Ellery",
+    "conditions": [
+     "Chronic pain",
+     "Fall risk"
+    ]
+   },
+   {
+    "name": "Dr. Wren Halloway",
+    "specialty": "Endocrinology",
+    "phone": "+14155550180",
+    "rating": 4.9,
+    "senior_care": false,
+    "clinic": "Fern & Finch Family Practice",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Low blood sugar"
+    ]
+   },
+   {
+    "name": "Dr. Caspian Rook",
+    "specialty": "Primary care",
+    "phone": "+14155550173",
+    "rating": 4.7,
+    "senior_care": false,
+    "clinic": "Lantern Hill Clinic",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Chronic pain"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550101": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [
+     {
+      "drug1": "Aspirin 81mg",
+      "drug2": "Lisinopril 10mg",
+      "note": "Aspirin can blunt lisinopril's effect, mostly at higher doses. Blood pressure is the thing to watch."
+     },
+     {
+      "drug1": "Metformin 500mg",
+      "drug2": "Lisinopril 10mg",
+      "note": "Lisinopril can slightly strengthen metformin's effect on blood sugar. Kidney function matters for both."
+     }
+    ],
+    "side_effects": [],
+    "conditions": [
+     {
+      "condition": "Chronic pain",
+      "symptoms": [
+       "pain"
+      ]
+     },
+     {
+      "condition": "Fall risk",
+      "symptoms": [
+       "fall"
+      ]
+     },
+     {
+      "condition": "Low blood sugar",
+      "symptoms": [
+       "fatigue"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550102": {
+   "name": "Robert Chen",
+   "phone": "+14155550102",
+   "checkin_schedule": "10:00",
+   "notes": "Recently widowed. Enjoys gardening; proud of his tomatoes.",
+   "medications": [
+    "Amlodipine 5mg",
+    "Atorvastatin 20mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "David Chen",
+     "phone": "+14155550152",
+     "relation": "son"
+    }
+   ]
+  },
+  "/api/checkins/+14155550102": [
+   {
+    "key": "+14155550102:day-0",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-26T05:35:21.504223+00:00",
+    "transcript": "I'm hungry, I can't cook much lately. I need help with the shower too. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Needs: Shower / bathing help, Food / meal help.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550102:day-1",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-25T05:35:21.504223+00:00",
+    "transcript": "It's quiet here. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550102:day-2",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-24T05:35:21.504223+00:00",
+    "transcript": "Fine, thanks. I took my pills and watered the tomatoes.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550102:day-3",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-23T05:35:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550102:day-4",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-22T05:35:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550102:day-5",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-21T05:35:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550102:day-6",
+    "senior_phone": "+14155550102",
+    "senior_name": "Robert Chen",
+    "timestamp": "2026-12-20T05:35:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550102": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550102",
+     "label": "Robert Chen",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Amlodipine 5mg",
+     "label": "Amlodipine 5mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Atorvastatin 20mg",
+     "label": "Atorvastatin 20mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:David Chen",
+     "label": "David Chen",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Service:Food / meal help",
+     "label": "Food / meal help",
+     "type": "Service"
+    },
+    {
+     "id": "Service:Shower / bathing help",
+     "label": "Shower / bathing help",
+     "type": "Service"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550102",
+     "to": "Medication:Amlodipine 5mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550102",
+     "to": "Medication:Atorvastatin 20mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550102",
+     "to": "FamilyMember:David Chen",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550102",
+     "to": "Service:Food / meal help",
+     "label": "NEEDS"
+    },
+    {
+     "from": "Senior:+14155550102",
+     "to": "Service:Shower / bathing help",
+     "label": "NEEDS"
+    },
+    {
+     "from": "Medication:Amlodipine 5mg",
+     "to": "Medication:Atorvastatin 20mg",
+     "label": "INTERACTS_WITH"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550102": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550102",
+     "label": "Robert Chen",
+     "type": "Senior"
+    }
+   ],
+   "edges": []
+  },
+  "/api/graph/drug-interactions/+14155550102": [
+   {
+    "drug1": "Amlodipine 5mg",
+    "drug2": "Atorvastatin 20mg",
+    "note": "Amlodipine may raise statin levels a little. New muscle pain is worth reporting.",
+    "ai_explanation": null
+   }
+  ],
+  "/api/graph/side-effects/+14155550102": [],
+  "/api/graph/similar-symptoms/+14155550102": [],
+  "/api/graph/conditions/+14155550102": [],
+  "/api/graph/doctors/+14155550102": [],
+  "/api/graph/care-plan/+14155550102": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [
+     {
+      "drug1": "Amlodipine 5mg",
+      "drug2": "Atorvastatin 20mg",
+      "note": "Amlodipine may raise statin levels a little. New muscle pain is worth reporting."
+     }
+    ],
+    "side_effects": [],
+    "conditions": []
+   }
+  },
+  "/api/seniors/+14155550103": {
+   "name": "Dorothy Williams",
+   "phone": "+14155550103",
+   "checkin_schedule": "08:30",
+   "notes": "Mild mobility issues, uses a walker. Retired piano teacher.",
+   "medications": [
+    "Levothyroxine 50mcg",
+    "Omeprazole 20mg",
+    "Lisinopril 10mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "James Williams",
+     "phone": "+14155550153",
+     "relation": "son"
+    }
+   ]
+  },
+  "/api/checkins/+14155550103": [
+   {
+    "key": "+14155550103:day-0",
+    "senior_phone": "+14155550103",
+    "senior_name": "Dorothy Williams",
+    "timestamp": "2026-12-26T05:28:21.504223+00:00",
+    "transcript": "I've been dizzy all day, mostly when I stand up. Yes, I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: dizziness.",
+    "symptoms": [
+     "dizziness"
+    ]
+   },
+   {
+    "key": "+14155550103:day-1",
+    "senior_phone": "+14155550103",
+    "senior_name": "Dorothy Williams",
+    "timestamp": "2026-12-25T05:28:21.504223+00:00",
+    "transcript": "I'm okay. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550103:day-2",
+    "senior_phone": "+14155550103",
+    "senior_name": "Dorothy Williams",
+    "timestamp": "2026-12-24T05:28:21.504223+00:00",
+    "transcript": "Good morning! I feel great and I took all my pills.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550103:day-3",
+    "senior_phone": "+14155550103",
+    "senior_name": "Dorothy Williams",
+    "timestamp": "2026-12-23T05:28:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550103:day-4",
+    "senior_phone": "+14155550103",
+    "senior_name": "Dorothy Williams",
+    "timestamp": "2026-12-22T05:28:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550103:day-5",
+    "senior_phone": "+14155550103",
+    "senior_name": "Dorothy Williams",
+    "timestamp": "2026-12-21T05:28:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550103:day-6",
+    "senior_phone": "+14155550103",
+    "senior_name": "Dorothy Williams",
+    "timestamp": "2026-12-20T05:28:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550103": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550103",
+     "label": "Dorothy Williams",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Levothyroxine 50mcg",
+     "label": "Levothyroxine 50mcg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Lisinopril 10mg",
+     "label": "Lisinopril 10mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Omeprazole 20mg",
+     "label": "Omeprazole 20mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:James Williams",
+     "label": "James Williams",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:dizziness",
+     "label": "dizziness",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Dehydration",
+     "label": "Dehydration",
+     "type": "Condition"
+    },
+    {
+     "id": "Condition:Low blood pressure",
+     "label": "Low blood pressure",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550103",
+     "to": "Medication:Levothyroxine 50mcg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550103",
+     "to": "Medication:Lisinopril 10mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550103",
+     "to": "Medication:Omeprazole 20mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550103",
+     "to": "FamilyMember:James Williams",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550103",
+     "to": "Symptom:dizziness",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Lisinopril 10mg",
+     "to": "Symptom:dizziness",
+     "label": "SIDE_EFFECT"
+    },
+    {
+     "from": "Symptom:dizziness",
+     "to": "Condition:Dehydration",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Symptom:dizziness",
+     "to": "Condition:Low blood pressure",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550103": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550103",
+     "label": "Dorothy Williams",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:dizziness",
+     "label": "dizziness",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Dehydration",
+     "label": "Dehydration",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Caspian Rook",
+     "label": "Dr. Caspian Rook",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Lantern Hill Clinic",
+     "label": "Lantern Hill Clinic",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Juniper Vale",
+     "label": "Dr. Juniper Vale",
+     "type": "Doctor"
+    },
+    {
+     "id": "Doctor:Dr. Marigold Thackeray",
+     "label": "Dr. Marigold Thackeray",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Fern & Finch Family Practice",
+     "label": "Fern & Finch Family Practice",
+     "type": "Clinic"
+    },
+    {
+     "id": "Condition:Low blood pressure",
+     "label": "Low blood pressure",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Ottoline Frost",
+     "label": "Dr. Ottoline Frost",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Copperleaf Heart Center",
+     "label": "Copperleaf Heart Center",
+     "type": "Clinic"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550103",
+     "to": "Symptom:dizziness",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:dizziness",
+     "to": "Condition:Dehydration",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Condition:Dehydration",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Clinic:Lantern Hill Clinic",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Juniper Vale",
+     "to": "Condition:Dehydration",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Juniper Vale",
+     "to": "Clinic:Lantern Hill Clinic",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Condition:Dehydration",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Clinic:Fern & Finch Family Practice",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Symptom:dizziness",
+     "to": "Condition:Low blood pressure",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Juniper Vale",
+     "to": "Condition:Low blood pressure",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Condition:Low blood pressure",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Ottoline Frost",
+     "to": "Condition:Low blood pressure",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Ottoline Frost",
+     "to": "Clinic:Copperleaf Heart Center",
+     "label": "PRACTICES_AT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550103": [],
+  "/api/graph/side-effects/+14155550103": [
+   {
+    "medication": "Lisinopril 10mg",
+    "symptom": "dizziness"
+   }
+  ],
+  "/api/graph/similar-symptoms/+14155550103": [
+   {
+    "symptom": "dizziness",
+    "other_senior": "Harold Mills",
+    "other_phone": "+14155550106"
+   }
+  ],
+  "/api/graph/conditions/+14155550103": [
+   {
+    "condition": "Dehydration",
+    "symptoms": [
+     "dizziness"
+    ]
+   },
+   {
+    "condition": "Low blood pressure",
+    "symptoms": [
+     "dizziness"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550103": [
+   {
+    "name": "Dr. Juniper Vale",
+    "specialty": "Geriatrics",
+    "phone": "+14155550170",
+    "rating": 4.9,
+    "senior_care": true,
+    "clinic": "Lantern Hill Clinic",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Low blood pressure",
+     "Dehydration"
+    ]
+   },
+   {
+    "name": "Dr. Ottoline Frost",
+    "specialty": "Cardiology",
+    "phone": "+14155550174",
+    "rating": 4.9,
+    "senior_care": true,
+    "clinic": "Copperleaf Heart Center",
+    "city": "Port Ellery",
+    "conditions": [
+     "Low blood pressure"
+    ]
+   },
+   {
+    "name": "Dr. Marigold Thackeray",
+    "specialty": "Primary care",
+    "phone": "+14155550172",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Fern & Finch Family Practice",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Low blood pressure",
+     "Dehydration"
+    ]
+   },
+   {
+    "name": "Dr. Caspian Rook",
+    "specialty": "Primary care",
+    "phone": "+14155550173",
+    "rating": 4.7,
+    "senior_care": false,
+    "clinic": "Lantern Hill Clinic",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Dehydration"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550103": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [],
+    "side_effects": [
+     {
+      "medication": "Lisinopril 10mg",
+      "symptom": "dizziness"
+     }
+    ],
+    "conditions": [
+     {
+      "condition": "Dehydration",
+      "symptoms": [
+       "dizziness"
+      ]
+     },
+     {
+      "condition": "Low blood pressure",
+      "symptoms": [
+       "dizziness"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550104": {
+   "name": "James O'Connor",
+   "phone": "+14155550104",
+   "checkin_schedule": "08:00",
+   "notes": "Atrial fibrillation. INR checked monthly at the clinic. Follows baseball.",
+   "medications": [
+    "Warfarin 5mg",
+    "Metoprolol 25mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Moira O'Connor",
+     "phone": "+14155550154",
+     "relation": "daughter"
+    }
+   ]
+  },
+  "/api/checkins/+14155550104": [
+   {
+    "key": "+14155550104:day-0",
+    "senior_phone": "+14155550104",
+    "senior_name": "James O'Connor",
+    "timestamp": "2026-12-26T05:21:21.504223+00:00",
+    "transcript": "I'm okay, but I keep finding bruises on my arms. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: bruising.",
+    "symptoms": [
+     "bruising"
+    ]
+   },
+   {
+    "key": "+14155550104:day-1",
+    "senior_phone": "+14155550104",
+    "senior_name": "James O'Connor",
+    "timestamp": "2026-12-25T05:21:21.504223+00:00",
+    "transcript": "Feeling fine. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550104:day-2",
+    "senior_phone": "+14155550104",
+    "senior_name": "James O'Connor",
+    "timestamp": "2026-12-24T05:21:21.504223+00:00",
+    "transcript": "Good. I took my pills with breakfast.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550104:day-3",
+    "senior_phone": "+14155550104",
+    "senior_name": "James O'Connor",
+    "timestamp": "2026-12-23T05:21:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550104:day-4",
+    "senior_phone": "+14155550104",
+    "senior_name": "James O'Connor",
+    "timestamp": "2026-12-22T05:21:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550104:day-5",
+    "senior_phone": "+14155550104",
+    "senior_name": "James O'Connor",
+    "timestamp": "2026-12-21T05:21:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550104:day-6",
+    "senior_phone": "+14155550104",
+    "senior_name": "James O'Connor",
+    "timestamp": "2026-12-20T05:21:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550104": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550104",
+     "label": "James O'Connor",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Metoprolol 25mg",
+     "label": "Metoprolol 25mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Warfarin 5mg",
+     "label": "Warfarin 5mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Moira O'Connor",
+     "label": "Moira O'Connor",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:bruising",
+     "label": "bruising",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Bleeding risk",
+     "label": "Bleeding risk",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550104",
+     "to": "Medication:Metoprolol 25mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550104",
+     "to": "Medication:Warfarin 5mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550104",
+     "to": "FamilyMember:Moira O'Connor",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550104",
+     "to": "Symptom:bruising",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Warfarin 5mg",
+     "to": "Symptom:bruising",
+     "label": "SIDE_EFFECT"
+    },
+    {
+     "from": "Symptom:bruising",
+     "to": "Condition:Bleeding risk",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550104": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550104",
+     "label": "James O'Connor",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:bruising",
+     "label": "bruising",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Bleeding risk",
+     "label": "Bleeding risk",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Barnaby Quill",
+     "label": "Dr. Barnaby Quill",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Copperleaf Heart Center",
+     "label": "Copperleaf Heart Center",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Saffron Lindqvist",
+     "label": "Dr. Saffron Lindqvist",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Quiet Harbor Health",
+     "label": "Quiet Harbor Health",
+     "type": "Clinic"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550104",
+     "to": "Symptom:bruising",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:bruising",
+     "to": "Condition:Bleeding risk",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Barnaby Quill",
+     "to": "Condition:Bleeding risk",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Barnaby Quill",
+     "to": "Clinic:Copperleaf Heart Center",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Saffron Lindqvist",
+     "to": "Condition:Bleeding risk",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Saffron Lindqvist",
+     "to": "Clinic:Quiet Harbor Health",
+     "label": "PRACTICES_AT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550104": [],
+  "/api/graph/side-effects/+14155550104": [
+   {
+    "medication": "Warfarin 5mg",
+    "symptom": "bruising"
+   }
+  ],
+  "/api/graph/similar-symptoms/+14155550104": [],
+  "/api/graph/conditions/+14155550104": [
+   {
+    "condition": "Bleeding risk",
+    "symptoms": [
+     "bruising"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550104": [
+   {
+    "name": "Dr. Saffron Lindqvist",
+    "specialty": "Hematology",
+    "phone": "+14155550176",
+    "rating": 4.8,
+    "senior_care": false,
+    "clinic": "Quiet Harbor Health",
+    "city": "Port Ellery",
+    "conditions": [
+     "Bleeding risk"
+    ]
+   },
+   {
+    "name": "Dr. Barnaby Quill",
+    "specialty": "Cardiology",
+    "phone": "+14155550175",
+    "rating": 4.7,
+    "senior_care": false,
+    "clinic": "Copperleaf Heart Center",
+    "city": "Port Ellery",
+    "conditions": [
+     "Bleeding risk"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550104": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [],
+    "side_effects": [
+     {
+      "medication": "Warfarin 5mg",
+      "symptom": "bruising"
+     }
+    ],
+    "conditions": [
+     {
+      "condition": "Bleeding risk",
+      "symptoms": [
+       "bruising"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550105": {
+   "name": "Linda Park",
+   "phone": "+14155550105",
+   "checkin_schedule": "09:30",
+   "notes": "COPD, uses a rescue inhaler. Pulmonary rehab on Tuesdays.",
+   "medications": [
+    "Albuterol HFA 90mcg",
+    "Fluticasone 250mcg",
+    "Tiotropium 18mcg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Kevin Park",
+     "phone": "+14155550155",
+     "relation": "son"
+    }
+   ]
+  },
+  "/api/checkins/+14155550105": [
+   {
+    "key": "+14155550105:day-0",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-26T05:14:21.504223+00:00",
+    "transcript": "I get short of breath when I walk to the mailbox. I used my inhaler and took my meds.",
+    "mood": "concerning",
+    "wellness_score": 3,
+    "medication_taken": true,
+    "summary": "Mood: concerning. Medications taken. Symptoms: shortness of breath.",
+    "symptoms": [
+     "shortness of breath"
+    ]
+   },
+   {
+    "key": "+14155550105:day-1",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-25T05:14:21.504223+00:00",
+    "transcript": "My voice is a little hoarse, but I'm fine. I used my inhaler.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: hoarseness.",
+    "symptoms": [
+     "hoarseness"
+    ]
+   },
+   {
+    "key": "+14155550105:day-2",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-24T05:14:21.504223+00:00",
+    "transcript": "Rehab went well. I used my inhaler.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550105:day-3",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-23T05:14:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550105:day-4",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-22T05:14:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550105:day-5",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-21T05:14:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550105:day-6",
+    "senior_phone": "+14155550105",
+    "senior_name": "Linda Park",
+    "timestamp": "2026-12-20T05:14:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550105": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550105",
+     "label": "Linda Park",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Albuterol HFA 90mcg",
+     "label": "Albuterol HFA 90mcg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Fluticasone 250mcg",
+     "label": "Fluticasone 250mcg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Tiotropium 18mcg",
+     "label": "Tiotropium 18mcg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Kevin Park",
+     "label": "Kevin Park",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:hoarseness",
+     "label": "hoarseness",
+     "type": "Symptom"
+    },
+    {
+     "id": "Symptom:shortness of breath",
+     "label": "shortness of breath",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:COPD flare-up",
+     "label": "COPD flare-up",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550105",
+     "to": "Medication:Albuterol HFA 90mcg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550105",
+     "to": "Medication:Fluticasone 250mcg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550105",
+     "to": "Medication:Tiotropium 18mcg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550105",
+     "to": "FamilyMember:Kevin Park",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550105",
+     "to": "Symptom:hoarseness",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Senior:+14155550105",
+     "to": "Symptom:shortness of breath",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Fluticasone 250mcg",
+     "to": "Symptom:hoarseness",
+     "label": "SIDE_EFFECT"
+    },
+    {
+     "from": "Symptom:shortness of breath",
+     "to": "Condition:COPD flare-up",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550105": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550105",
+     "label": "Linda Park",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:shortness of breath",
+     "label": "shortness of breath",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:COPD flare-up",
+     "label": "COPD flare-up",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Fennimore Teague",
+     "label": "Dr. Fennimore Teague",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Saltmarsh Lung Clinic",
+     "label": "Saltmarsh Lung Clinic",
+     "type": "Clinic"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550105",
+     "to": "Symptom:shortness of breath",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:shortness of breath",
+     "to": "Condition:COPD flare-up",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Fennimore Teague",
+     "to": "Condition:COPD flare-up",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Fennimore Teague",
+     "to": "Clinic:Saltmarsh Lung Clinic",
+     "label": "PRACTICES_AT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550105": [],
+  "/api/graph/side-effects/+14155550105": [
+   {
+    "medication": "Fluticasone 250mcg",
+    "symptom": "hoarseness"
+   }
+  ],
+  "/api/graph/similar-symptoms/+14155550105": [],
+  "/api/graph/conditions/+14155550105": [
+   {
+    "condition": "COPD flare-up",
+    "symptoms": [
+     "shortness of breath"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550105": [
+   {
+    "name": "Dr. Fennimore Teague",
+    "specialty": "Pulmonology",
+    "phone": "+14155550179",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Saltmarsh Lung Clinic",
+    "city": "Eastmere",
+    "conditions": [
+     "COPD flare-up"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550105": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [],
+    "side_effects": [
+     {
+      "medication": "Fluticasone 250mcg",
+      "symptom": "hoarseness"
+     }
+    ],
+    "conditions": [
+     {
+      "condition": "COPD flare-up",
+      "symptoms": [
+       "shortness of breath"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550106": {
+   "name": "Harold Mills",
+   "phone": "+14155550106",
+   "checkin_schedule": "07:45",
+   "notes": "Heart failure. Keeps a daily weight chart on the fridge.",
+   "medications": [
+    "Digoxin 0.125mg",
+    "Furosemide 40mg",
+    "Spironolactone 25mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Peter Mills",
+     "phone": "+14155550156",
+     "relation": "son"
+    }
+   ]
+  },
+  "/api/checkins/+14155550106": [
+   {
+    "key": "+14155550106:day-0",
+    "senior_phone": "+14155550106",
+    "senior_name": "Harold Mills",
+    "timestamp": "2026-12-26T05:07:21.504223+00:00",
+    "transcript": "My ankles are swollen again and I'm a bit dizzy. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 4,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: dizziness, swelling.",
+    "symptoms": [
+     "swelling",
+     "dizziness"
+    ]
+   },
+   {
+    "key": "+14155550106:day-1",
+    "senior_phone": "+14155550106",
+    "senior_name": "Harold Mills",
+    "timestamp": "2026-12-25T05:07:21.504223+00:00",
+    "transcript": "I'm fine. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550106:day-2",
+    "senior_phone": "+14155550106",
+    "senior_name": "Harold Mills",
+    "timestamp": "2026-12-24T05:07:21.504223+00:00",
+    "transcript": "Good. My weight is steady and I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550106:day-3",
+    "senior_phone": "+14155550106",
+    "senior_name": "Harold Mills",
+    "timestamp": "2026-12-23T05:07:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550106:day-4",
+    "senior_phone": "+14155550106",
+    "senior_name": "Harold Mills",
+    "timestamp": "2026-12-22T05:07:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550106:day-5",
+    "senior_phone": "+14155550106",
+    "senior_name": "Harold Mills",
+    "timestamp": "2026-12-21T05:07:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550106:day-6",
+    "senior_phone": "+14155550106",
+    "senior_name": "Harold Mills",
+    "timestamp": "2026-12-20T05:07:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550106": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550106",
+     "label": "Harold Mills",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Digoxin 0.125mg",
+     "label": "Digoxin 0.125mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Furosemide 40mg",
+     "label": "Furosemide 40mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Spironolactone 25mg",
+     "label": "Spironolactone 25mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Peter Mills",
+     "label": "Peter Mills",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:dizziness",
+     "label": "dizziness",
+     "type": "Symptom"
+    },
+    {
+     "id": "Symptom:swelling",
+     "label": "swelling",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Dehydration",
+     "label": "Dehydration",
+     "type": "Condition"
+    },
+    {
+     "id": "Condition:Low blood pressure",
+     "label": "Low blood pressure",
+     "type": "Condition"
+    },
+    {
+     "id": "Condition:Fluid retention",
+     "label": "Fluid retention",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550106",
+     "to": "Medication:Digoxin 0.125mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550106",
+     "to": "Medication:Furosemide 40mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550106",
+     "to": "Medication:Spironolactone 25mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550106",
+     "to": "FamilyMember:Peter Mills",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550106",
+     "to": "Symptom:dizziness",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Senior:+14155550106",
+     "to": "Symptom:swelling",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Furosemide 40mg",
+     "to": "Symptom:dizziness",
+     "label": "SIDE_EFFECT"
+    },
+    {
+     "from": "Medication:Digoxin 0.125mg",
+     "to": "Medication:Furosemide 40mg",
+     "label": "INTERACTS_WITH"
+    },
+    {
+     "from": "Symptom:dizziness",
+     "to": "Condition:Dehydration",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Symptom:dizziness",
+     "to": "Condition:Low blood pressure",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Symptom:swelling",
+     "to": "Condition:Fluid retention",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550106": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550106",
+     "label": "Harold Mills",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:dizziness",
+     "label": "dizziness",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Dehydration",
+     "label": "Dehydration",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Caspian Rook",
+     "label": "Dr. Caspian Rook",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Lantern Hill Clinic",
+     "label": "Lantern Hill Clinic",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Juniper Vale",
+     "label": "Dr. Juniper Vale",
+     "type": "Doctor"
+    },
+    {
+     "id": "Doctor:Dr. Marigold Thackeray",
+     "label": "Dr. Marigold Thackeray",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Fern & Finch Family Practice",
+     "label": "Fern & Finch Family Practice",
+     "type": "Clinic"
+    },
+    {
+     "id": "Condition:Low blood pressure",
+     "label": "Low blood pressure",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Ottoline Frost",
+     "label": "Dr. Ottoline Frost",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Copperleaf Heart Center",
+     "label": "Copperleaf Heart Center",
+     "type": "Clinic"
+    },
+    {
+     "id": "Symptom:swelling",
+     "label": "swelling",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Fluid retention",
+     "label": "Fluid retention",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Barnaby Quill",
+     "label": "Dr. Barnaby Quill",
+     "type": "Doctor"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550106",
+     "to": "Symptom:dizziness",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:dizziness",
+     "to": "Condition:Dehydration",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Condition:Dehydration",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Clinic:Lantern Hill Clinic",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Juniper Vale",
+     "to": "Condition:Dehydration",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Juniper Vale",
+     "to": "Clinic:Lantern Hill Clinic",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Condition:Dehydration",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Clinic:Fern & Finch Family Practice",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Symptom:dizziness",
+     "to": "Condition:Low blood pressure",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Juniper Vale",
+     "to": "Condition:Low blood pressure",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Condition:Low blood pressure",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Ottoline Frost",
+     "to": "Condition:Low blood pressure",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Ottoline Frost",
+     "to": "Clinic:Copperleaf Heart Center",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Senior:+14155550106",
+     "to": "Symptom:swelling",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:swelling",
+     "to": "Condition:Fluid retention",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Barnaby Quill",
+     "to": "Condition:Fluid retention",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Barnaby Quill",
+     "to": "Clinic:Copperleaf Heart Center",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Ottoline Frost",
+     "to": "Condition:Fluid retention",
+     "label": "CAN_TREAT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550106": [
+   {
+    "drug1": "Digoxin 0.125mg",
+    "drug2": "Furosemide 40mg",
+    "note": "Furosemide can lower potassium, which makes digoxin side effects more likely.",
+    "ai_explanation": null
+   }
+  ],
+  "/api/graph/side-effects/+14155550106": [
+   {
+    "medication": "Furosemide 40mg",
+    "symptom": "dizziness"
+   }
+  ],
+  "/api/graph/similar-symptoms/+14155550106": [
+   {
+    "symptom": "dizziness",
+    "other_senior": "Dorothy Williams",
+    "other_phone": "+14155550103"
+   }
+  ],
+  "/api/graph/conditions/+14155550106": [
+   {
+    "condition": "Dehydration",
+    "symptoms": [
+     "dizziness"
+    ]
+   },
+   {
+    "condition": "Fluid retention",
+    "symptoms": [
+     "swelling"
+    ]
+   },
+   {
+    "condition": "Low blood pressure",
+    "symptoms": [
+     "dizziness"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550106": [
+   {
+    "name": "Dr. Juniper Vale",
+    "specialty": "Geriatrics",
+    "phone": "+14155550170",
+    "rating": 4.9,
+    "senior_care": true,
+    "clinic": "Lantern Hill Clinic",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Low blood pressure",
+     "Dehydration"
+    ]
+   },
+   {
+    "name": "Dr. Ottoline Frost",
+    "specialty": "Cardiology",
+    "phone": "+14155550174",
+    "rating": 4.9,
+    "senior_care": true,
+    "clinic": "Copperleaf Heart Center",
+    "city": "Port Ellery",
+    "conditions": [
+     "Low blood pressure",
+     "Fluid retention"
+    ]
+   },
+   {
+    "name": "Dr. Marigold Thackeray",
+    "specialty": "Primary care",
+    "phone": "+14155550172",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Fern & Finch Family Practice",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Low blood pressure",
+     "Dehydration"
+    ]
+   },
+   {
+    "name": "Dr. Barnaby Quill",
+    "specialty": "Cardiology",
+    "phone": "+14155550175",
+    "rating": 4.7,
+    "senior_care": false,
+    "clinic": "Copperleaf Heart Center",
+    "city": "Port Ellery",
+    "conditions": [
+     "Fluid retention"
+    ]
+   },
+   {
+    "name": "Dr. Caspian Rook",
+    "specialty": "Primary care",
+    "phone": "+14155550173",
+    "rating": 4.7,
+    "senior_care": false,
+    "clinic": "Lantern Hill Clinic",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Dehydration"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550106": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [
+     {
+      "drug1": "Digoxin 0.125mg",
+      "drug2": "Furosemide 40mg",
+      "note": "Furosemide can lower potassium, which makes digoxin side effects more likely."
+     }
+    ],
+    "side_effects": [
+     {
+      "medication": "Furosemide 40mg",
+      "symptom": "dizziness"
+     }
+    ],
+    "conditions": [
+     {
+      "condition": "Dehydration",
+      "symptoms": [
+       "dizziness"
+      ]
+     },
+     {
+      "condition": "Fluid retention",
+      "symptoms": [
+       "swelling"
+      ]
+     },
+     {
+      "condition": "Low blood pressure",
+      "symptoms": [
+       "dizziness"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550107": {
+   "name": "Anne Patel",
+   "phone": "+14155550107",
+   "checkin_schedule": "08:15",
+   "notes": "Type 2 diabetes. Finished glucose monitor training last month.",
+   "medications": [
+    "Insulin glargine 24 units",
+    "Metformin 500mg",
+    "Empagliflozin 10mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Sanjay Patel",
+     "phone": "+14155550157",
+     "relation": "husband"
+    }
+   ]
+  },
+  "/api/checkins/+14155550107": [
+   {
+    "key": "+14155550107:day-0",
+    "senior_phone": "+14155550107",
+    "senior_name": "Anne Patel",
+    "timestamp": "2026-12-26T05:00:21.504223+00:00",
+    "transcript": "Good, thank you! My numbers are better and I took everything.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550107:day-1",
+    "senior_phone": "+14155550107",
+    "senior_name": "Anne Patel",
+    "timestamp": "2026-12-25T05:00:21.504223+00:00",
+    "transcript": "I'm very thirsty today, but otherwise fine. I took my insulin.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: thirst.",
+    "symptoms": [
+     "thirst"
+    ]
+   },
+   {
+    "key": "+14155550107:day-2",
+    "senior_phone": "+14155550107",
+    "senior_name": "Anne Patel",
+    "timestamp": "2026-12-24T05:00:21.504223+00:00",
+    "transcript": "Feeling good. I took my insulin.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550107:day-3",
+    "senior_phone": "+14155550107",
+    "senior_name": "Anne Patel",
+    "timestamp": "2026-12-23T05:00:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550107:day-4",
+    "senior_phone": "+14155550107",
+    "senior_name": "Anne Patel",
+    "timestamp": "2026-12-22T05:00:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550107:day-5",
+    "senior_phone": "+14155550107",
+    "senior_name": "Anne Patel",
+    "timestamp": "2026-12-21T05:00:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550107:day-6",
+    "senior_phone": "+14155550107",
+    "senior_name": "Anne Patel",
+    "timestamp": "2026-12-20T05:00:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550107": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550107",
+     "label": "Anne Patel",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Empagliflozin 10mg",
+     "label": "Empagliflozin 10mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Insulin glargine 24 units",
+     "label": "Insulin glargine 24 units",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Metformin 500mg",
+     "label": "Metformin 500mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Sanjay Patel",
+     "label": "Sanjay Patel",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:thirst",
+     "label": "thirst",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:High blood sugar",
+     "label": "High blood sugar",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550107",
+     "to": "Medication:Empagliflozin 10mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550107",
+     "to": "Medication:Insulin glargine 24 units",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550107",
+     "to": "Medication:Metformin 500mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550107",
+     "to": "FamilyMember:Sanjay Patel",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550107",
+     "to": "Symptom:thirst",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Empagliflozin 10mg",
+     "to": "Symptom:thirst",
+     "label": "SIDE_EFFECT"
+    },
+    {
+     "from": "Medication:Metformin 500mg",
+     "to": "Medication:Insulin glargine 24 units",
+     "label": "INTERACTS_WITH"
+    },
+    {
+     "from": "Symptom:thirst",
+     "to": "Condition:High blood sugar",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550107": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550107",
+     "label": "Anne Patel",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:thirst",
+     "label": "thirst",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:High blood sugar",
+     "label": "High blood sugar",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Wren Halloway",
+     "label": "Dr. Wren Halloway",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Fern & Finch Family Practice",
+     "label": "Fern & Finch Family Practice",
+     "type": "Clinic"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550107",
+     "to": "Symptom:thirst",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:thirst",
+     "to": "Condition:High blood sugar",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Wren Halloway",
+     "to": "Condition:High blood sugar",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Wren Halloway",
+     "to": "Clinic:Fern & Finch Family Practice",
+     "label": "PRACTICES_AT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550107": [
+   {
+    "drug1": "Metformin 500mg",
+    "drug2": "Insulin glargine 24 units",
+    "note": "Low blood sugar is more likely when both are used.",
+    "ai_explanation": null
+   }
+  ],
+  "/api/graph/side-effects/+14155550107": [
+   {
+    "medication": "Empagliflozin 10mg",
+    "symptom": "thirst"
+   }
+  ],
+  "/api/graph/similar-symptoms/+14155550107": [],
+  "/api/graph/conditions/+14155550107": [
+   {
+    "condition": "High blood sugar",
+    "symptoms": [
+     "thirst"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550107": [
+   {
+    "name": "Dr. Wren Halloway",
+    "specialty": "Endocrinology",
+    "phone": "+14155550180",
+    "rating": 4.9,
+    "senior_care": false,
+    "clinic": "Fern & Finch Family Practice",
+    "city": "Marrowbrook",
+    "conditions": [
+     "High blood sugar"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550107": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [
+     {
+      "drug1": "Metformin 500mg",
+      "drug2": "Insulin glargine 24 units",
+      "note": "Low blood sugar is more likely when both are used."
+     }
+    ],
+    "side_effects": [
+     {
+      "medication": "Empagliflozin 10mg",
+      "symptom": "thirst"
+     }
+    ],
+    "conditions": [
+     {
+      "condition": "High blood sugar",
+      "symptoms": [
+       "thirst"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550108": {
+   "name": "George Foster",
+   "phone": "+14155550108",
+   "checkin_schedule": "10:15",
+   "notes": "Parkinson's, with freezing episodes. Lives with his wife Helen.",
+   "medications": [
+    "Levodopa/Carbidopa 25/100mg",
+    "Rasagiline 1mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Helen Foster",
+     "phone": "+14155550158",
+     "relation": "wife"
+    }
+   ]
+  },
+  "/api/checkins/+14155550108": [
+   {
+    "key": "+14155550108:day-0",
+    "senior_phone": "+14155550108",
+    "senior_name": "George Foster",
+    "timestamp": "2026-12-26T04:53:21.504223+00:00",
+    "transcript": "My hands are more shaky than usual. Helen made sure I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: tremor.",
+    "symptoms": [
+     "tremor"
+    ]
+   },
+   {
+    "key": "+14155550108:day-1",
+    "senior_phone": "+14155550108",
+    "senior_name": "George Foster",
+    "timestamp": "2026-12-25T04:53:21.504223+00:00",
+    "transcript": "I'm a little queasy after breakfast. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: nausea.",
+    "symptoms": [
+     "nausea"
+    ]
+   },
+   {
+    "key": "+14155550108:day-2",
+    "senior_phone": "+14155550108",
+    "senior_name": "George Foster",
+    "timestamp": "2026-12-24T04:53:21.504223+00:00",
+    "transcript": "Not bad. I took my pills on time.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550108:day-3",
+    "senior_phone": "+14155550108",
+    "senior_name": "George Foster",
+    "timestamp": "2026-12-23T04:53:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550108:day-4",
+    "senior_phone": "+14155550108",
+    "senior_name": "George Foster",
+    "timestamp": "2026-12-22T04:53:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550108:day-5",
+    "senior_phone": "+14155550108",
+    "senior_name": "George Foster",
+    "timestamp": "2026-12-21T04:53:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550108:day-6",
+    "senior_phone": "+14155550108",
+    "senior_name": "George Foster",
+    "timestamp": "2026-12-20T04:53:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550108": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550108",
+     "label": "George Foster",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Levodopa/Carbidopa 25/100mg",
+     "label": "Levodopa/Carbidopa 25/100mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Rasagiline 1mg",
+     "label": "Rasagiline 1mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Helen Foster",
+     "label": "Helen Foster",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:nausea",
+     "label": "nausea",
+     "type": "Symptom"
+    },
+    {
+     "id": "Symptom:tremor",
+     "label": "tremor",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Stomach upset",
+     "label": "Stomach upset",
+     "type": "Condition"
+    },
+    {
+     "id": "Condition:Parkinson's progression",
+     "label": "Parkinson's progression",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550108",
+     "to": "Medication:Levodopa/Carbidopa 25/100mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550108",
+     "to": "Medication:Rasagiline 1mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550108",
+     "to": "FamilyMember:Helen Foster",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550108",
+     "to": "Symptom:nausea",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Senior:+14155550108",
+     "to": "Symptom:tremor",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Levodopa/Carbidopa 25/100mg",
+     "to": "Symptom:nausea",
+     "label": "SIDE_EFFECT"
+    },
+    {
+     "from": "Symptom:nausea",
+     "to": "Condition:Stomach upset",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Symptom:tremor",
+     "to": "Condition:Parkinson's progression",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550108": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550108",
+     "label": "George Foster",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:nausea",
+     "label": "nausea",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Stomach upset",
+     "label": "Stomach upset",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Caspian Rook",
+     "label": "Dr. Caspian Rook",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Lantern Hill Clinic",
+     "label": "Lantern Hill Clinic",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Marigold Thackeray",
+     "label": "Dr. Marigold Thackeray",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Fern & Finch Family Practice",
+     "label": "Fern & Finch Family Practice",
+     "type": "Clinic"
+    },
+    {
+     "id": "Symptom:tremor",
+     "label": "tremor",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Parkinson's progression",
+     "label": "Parkinson's progression",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Isolde Bramble",
+     "label": "Dr. Isolde Bramble",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Willow Lane Neurology",
+     "label": "Willow Lane Neurology",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Percival Moss",
+     "label": "Dr. Percival Moss",
+     "type": "Doctor"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550108",
+     "to": "Symptom:nausea",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:nausea",
+     "to": "Condition:Stomach upset",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Condition:Stomach upset",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Clinic:Lantern Hill Clinic",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Condition:Stomach upset",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Marigold Thackeray",
+     "to": "Clinic:Fern & Finch Family Practice",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Senior:+14155550108",
+     "to": "Symptom:tremor",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:tremor",
+     "to": "Condition:Parkinson's progression",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Isolde Bramble",
+     "to": "Condition:Parkinson's progression",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Isolde Bramble",
+     "to": "Clinic:Willow Lane Neurology",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Percival Moss",
+     "to": "Condition:Parkinson's progression",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Percival Moss",
+     "to": "Clinic:Willow Lane Neurology",
+     "label": "PRACTICES_AT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550108": [],
+  "/api/graph/side-effects/+14155550108": [
+   {
+    "medication": "Levodopa/Carbidopa 25/100mg",
+    "symptom": "nausea"
+   }
+  ],
+  "/api/graph/similar-symptoms/+14155550108": [],
+  "/api/graph/conditions/+14155550108": [
+   {
+    "condition": "Parkinson's progression",
+    "symptoms": [
+     "tremor"
+    ]
+   },
+   {
+    "condition": "Stomach upset",
+    "symptoms": [
+     "nausea"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550108": [
+   {
+    "name": "Dr. Marigold Thackeray",
+    "specialty": "Primary care",
+    "phone": "+14155550172",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Fern & Finch Family Practice",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Stomach upset"
+    ]
+   },
+   {
+    "name": "Dr. Percival Moss",
+    "specialty": "Neurology",
+    "phone": "+14155550177",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Willow Lane Neurology",
+    "city": "Eastmere",
+    "conditions": [
+     "Parkinson's progression"
+    ]
+   },
+   {
+    "name": "Dr. Isolde Bramble",
+    "specialty": "Neurology",
+    "phone": "+14155550178",
+    "rating": 4.9,
+    "senior_care": false,
+    "clinic": "Willow Lane Neurology",
+    "city": "Eastmere",
+    "conditions": [
+     "Parkinson's progression"
+    ]
+   },
+   {
+    "name": "Dr. Caspian Rook",
+    "specialty": "Primary care",
+    "phone": "+14155550173",
+    "rating": 4.7,
+    "senior_care": false,
+    "clinic": "Lantern Hill Clinic",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Stomach upset"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550108": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [],
+    "side_effects": [
+     {
+      "medication": "Levodopa/Carbidopa 25/100mg",
+      "symptom": "nausea"
+     }
+    ],
+    "conditions": [
+     {
+      "condition": "Parkinson's progression",
+      "symptoms": [
+       "tremor"
+      ]
+     },
+     {
+      "condition": "Stomach upset",
+      "symptoms": [
+       "nausea"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550109": {
+   "name": "Ruth Okonkwo",
+   "phone": "+14155550109",
+   "checkin_schedule": "11:00",
+   "notes": "Anxiety and insomnia. Sees a therapist every other week.",
+   "medications": [
+    "Sertraline 50mg",
+    "Trazodone 50mg",
+    "Buspirone 10mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Chioma Okonkwo",
+     "phone": "+14155550159",
+     "relation": "niece"
+    }
+   ]
+  },
+  "/api/checkins/+14155550109": [
+   {
+    "key": "+14155550109:day-0",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-26T04:46:21.504223+00:00",
+    "transcript": "It's been a lonely week. I took my pills, but I miss having someone to talk to.",
+    "mood": "sad",
+    "wellness_score": 3,
+    "medication_taken": true,
+    "summary": "Mood: sad. Medications taken. Symptoms: loneliness. Needs: Companionship.",
+    "symptoms": [
+     "loneliness"
+    ]
+   },
+   {
+    "key": "+14155550109:day-1",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-25T04:46:21.504223+00:00",
+    "transcript": "I couldn't sleep again last night. I took my pills though.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: insomnia.",
+    "symptoms": [
+     "insomnia"
+    ]
+   },
+   {
+    "key": "+14155550109:day-2",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-24T04:46:21.504223+00:00",
+    "transcript": "I'm okay. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550109:day-3",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-23T04:46:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550109:day-4",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-22T04:46:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550109:day-5",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-21T04:46:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550109:day-6",
+    "senior_phone": "+14155550109",
+    "senior_name": "Ruth Okonkwo",
+    "timestamp": "2026-12-20T04:46:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550109": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550109",
+     "label": "Ruth Okonkwo",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Buspirone 10mg",
+     "label": "Buspirone 10mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Sertraline 50mg",
+     "label": "Sertraline 50mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Trazodone 50mg",
+     "label": "Trazodone 50mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Chioma Okonkwo",
+     "label": "Chioma Okonkwo",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:insomnia",
+     "label": "insomnia",
+     "type": "Symptom"
+    },
+    {
+     "id": "Symptom:loneliness",
+     "label": "loneliness",
+     "type": "Symptom"
+    },
+    {
+     "id": "Service:Companionship",
+     "label": "Companionship",
+     "type": "Service"
+    },
+    {
+     "id": "Condition:Depression risk",
+     "label": "Depression risk",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550109",
+     "to": "Medication:Buspirone 10mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550109",
+     "to": "Medication:Sertraline 50mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550109",
+     "to": "Medication:Trazodone 50mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550109",
+     "to": "FamilyMember:Chioma Okonkwo",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550109",
+     "to": "Symptom:insomnia",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Senior:+14155550109",
+     "to": "Symptom:loneliness",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Senior:+14155550109",
+     "to": "Service:Companionship",
+     "label": "NEEDS"
+    },
+    {
+     "from": "Medication:Sertraline 50mg",
+     "to": "Symptom:insomnia",
+     "label": "SIDE_EFFECT"
+    },
+    {
+     "from": "Medication:Sertraline 50mg",
+     "to": "Medication:Trazodone 50mg",
+     "label": "INTERACTS_WITH"
+    },
+    {
+     "from": "Symptom:insomnia",
+     "to": "Condition:Depression risk",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Symptom:loneliness",
+     "to": "Condition:Depression risk",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550109": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550109",
+     "label": "Ruth Okonkwo",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:insomnia",
+     "label": "insomnia",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Depression risk",
+     "label": "Depression risk",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Clementine Ashdown",
+     "label": "Dr. Clementine Ashdown",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Quiet Harbor Health",
+     "label": "Quiet Harbor Health",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Orson Whitlow",
+     "label": "Dr. Orson Whitlow",
+     "type": "Doctor"
+    },
+    {
+     "id": "Symptom:loneliness",
+     "label": "loneliness",
+     "type": "Symptom"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550109",
+     "to": "Symptom:insomnia",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:insomnia",
+     "to": "Condition:Depression risk",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Clementine Ashdown",
+     "to": "Condition:Depression risk",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Clementine Ashdown",
+     "to": "Clinic:Quiet Harbor Health",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Condition:Depression risk",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Clinic:Quiet Harbor Health",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Senior:+14155550109",
+     "to": "Symptom:loneliness",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:loneliness",
+     "to": "Condition:Depression risk",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550109": [
+   {
+    "drug1": "Sertraline 50mg",
+    "drug2": "Trazodone 50mg",
+    "note": "Both raise serotonin, so agitation, sweating or tremor should be reported.",
+    "ai_explanation": null
+   }
+  ],
+  "/api/graph/side-effects/+14155550109": [
+   {
+    "medication": "Sertraline 50mg",
+    "symptom": "insomnia"
+   }
+  ],
+  "/api/graph/similar-symptoms/+14155550109": [
+   {
+    "symptom": "insomnia",
+    "other_senior": "Samuel Rivera",
+    "other_phone": "+14155550113"
+   }
+  ],
+  "/api/graph/conditions/+14155550109": [
+   {
+    "condition": "Depression risk",
+    "symptoms": [
+     "loneliness",
+     "insomnia"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550109": [
+   {
+    "name": "Dr. Clementine Ashdown",
+    "specialty": "Psychiatry",
+    "phone": "+14155550181",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Quiet Harbor Health",
+    "city": "Port Ellery",
+    "conditions": [
+     "Depression risk"
+    ]
+   },
+   {
+    "name": "Dr. Orson Whitlow",
+    "specialty": "Geriatrics",
+    "phone": "+14155550171",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Quiet Harbor Health",
+    "city": "Port Ellery",
+    "conditions": [
+     "Depression risk"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550109": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [
+     {
+      "drug1": "Sertraline 50mg",
+      "drug2": "Trazodone 50mg",
+      "note": "Both raise serotonin, so agitation, sweating or tremor should be reported."
+     }
+    ],
+    "side_effects": [
+     {
+      "medication": "Sertraline 50mg",
+      "symptom": "insomnia"
+     }
+    ],
+    "conditions": [
+     {
+      "condition": "Depression risk",
+      "symptoms": [
+       "loneliness",
+       "insomnia"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550110": {
+   "name": "Walter Kim",
+   "phone": "+14155550110",
+   "checkin_schedule": "09:45",
+   "notes": "Osteoarthritis, uses a cane. Plays chess on Thursdays.",
+   "medications": [
+    "Ibuprofen 400mg PRN",
+    "Omeprazole 20mg",
+    "Lisinopril 10mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Min-Ji Kim",
+     "phone": "+14155550160",
+     "relation": "daughter"
+    }
+   ]
+  },
+  "/api/checkins/+14155550110": [
+   {
+    "key": "+14155550110:day-0",
+    "senior_phone": "+14155550110",
+    "senior_name": "Walter Kim",
+    "timestamp": "2026-12-26T04:39:21.504223+00:00",
+    "transcript": "Won my chess game, feeling great! I took my pills.",
+    "mood": "happy",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550110:day-1",
+    "senior_phone": "+14155550110",
+    "senior_name": "Walter Kim",
+    "timestamp": "2026-12-25T04:39:21.504223+00:00",
+    "transcript": "My knee aches, but I'm okay. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 6,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: pain.",
+    "symptoms": [
+     "pain"
+    ]
+   },
+   {
+    "key": "+14155550110:day-2",
+    "senior_phone": "+14155550110",
+    "senior_name": "Walter Kim",
+    "timestamp": "2026-12-24T04:39:21.504223+00:00",
+    "transcript": "Good. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550110:day-3",
+    "senior_phone": "+14155550110",
+    "senior_name": "Walter Kim",
+    "timestamp": "2026-12-23T04:39:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550110:day-4",
+    "senior_phone": "+14155550110",
+    "senior_name": "Walter Kim",
+    "timestamp": "2026-12-22T04:39:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550110:day-5",
+    "senior_phone": "+14155550110",
+    "senior_name": "Walter Kim",
+    "timestamp": "2026-12-21T04:39:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550110:day-6",
+    "senior_phone": "+14155550110",
+    "senior_name": "Walter Kim",
+    "timestamp": "2026-12-20T04:39:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550110": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550110",
+     "label": "Walter Kim",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Ibuprofen 400mg PRN",
+     "label": "Ibuprofen 400mg PRN",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Lisinopril 10mg",
+     "label": "Lisinopril 10mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Omeprazole 20mg",
+     "label": "Omeprazole 20mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Min-Ji Kim",
+     "label": "Min-Ji Kim",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:pain",
+     "label": "pain",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Chronic pain",
+     "label": "Chronic pain",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550110",
+     "to": "Medication:Ibuprofen 400mg PRN",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550110",
+     "to": "Medication:Lisinopril 10mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550110",
+     "to": "Medication:Omeprazole 20mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550110",
+     "to": "FamilyMember:Min-Ji Kim",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550110",
+     "to": "Symptom:pain",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Ibuprofen 400mg PRN",
+     "to": "Medication:Lisinopril 10mg",
+     "label": "INTERACTS_WITH"
+    },
+    {
+     "from": "Symptom:pain",
+     "to": "Condition:Chronic pain",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550110": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550110",
+     "label": "Walter Kim",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:pain",
+     "label": "pain",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Chronic pain",
+     "label": "Chronic pain",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Caspian Rook",
+     "label": "Dr. Caspian Rook",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Lantern Hill Clinic",
+     "label": "Lantern Hill Clinic",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Orson Whitlow",
+     "label": "Dr. Orson Whitlow",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Quiet Harbor Health",
+     "label": "Quiet Harbor Health",
+     "type": "Clinic"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550110",
+     "to": "Symptom:pain",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:pain",
+     "to": "Condition:Chronic pain",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Condition:Chronic pain",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Clinic:Lantern Hill Clinic",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Condition:Chronic pain",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Clinic:Quiet Harbor Health",
+     "label": "PRACTICES_AT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550110": [
+   {
+    "drug1": "Ibuprofen 400mg PRN",
+    "drug2": "Lisinopril 10mg",
+    "note": "Ibuprofen can raise blood pressure and strain the kidneys when taken with lisinopril.",
+    "ai_explanation": null
+   }
+  ],
+  "/api/graph/side-effects/+14155550110": [],
+  "/api/graph/similar-symptoms/+14155550110": [
+   {
+    "symptom": "pain",
+    "other_senior": "Eleanor Price",
+    "other_phone": "+14155550112"
+   },
+   {
+    "symptom": "pain",
+    "other_senior": "Margaret Johnson",
+    "other_phone": "+14155550101"
+   }
+  ],
+  "/api/graph/conditions/+14155550110": [
+   {
+    "condition": "Chronic pain",
+    "symptoms": [
+     "pain"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550110": [
+   {
+    "name": "Dr. Orson Whitlow",
+    "specialty": "Geriatrics",
+    "phone": "+14155550171",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Quiet Harbor Health",
+    "city": "Port Ellery",
+    "conditions": [
+     "Chronic pain"
+    ]
+   },
+   {
+    "name": "Dr. Caspian Rook",
+    "specialty": "Primary care",
+    "phone": "+14155550173",
+    "rating": 4.7,
+    "senior_care": false,
+    "clinic": "Lantern Hill Clinic",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Chronic pain"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550110": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [
+     {
+      "drug1": "Ibuprofen 400mg PRN",
+      "drug2": "Lisinopril 10mg",
+      "note": "Ibuprofen can raise blood pressure and strain the kidneys when taken with lisinopril."
+     }
+    ],
+    "side_effects": [],
+    "conditions": [
+     {
+      "condition": "Chronic pain",
+      "symptoms": [
+       "pain"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550111": {
+   "name": "Patricia Nguyen",
+   "phone": "+14155550111",
+   "checkin_schedule": "08:45",
+   "notes": "Recovering from a stroke last year. Speech therapy is going well.",
+   "medications": [
+    "Aspirin 81mg",
+    "Clopidogrel 75mg",
+    "Atorvastatin 40mg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Linh Nguyen",
+     "phone": "+14155550161",
+     "relation": "daughter"
+    }
+   ]
+  },
+  "/api/checkins/+14155550111": [
+   {
+    "key": "+14155550111:day-0",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-26T04:32:21.504223+00:00",
+    "transcript": "I'm good, but I need a ride to my doctor visit on Friday. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Needs: Transportation, Doctor appointment.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550111:day-1",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-25T04:32:21.504223+00:00",
+    "transcript": "I'm fine. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550111:day-2",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-24T04:32:21.504223+00:00",
+    "transcript": "Speech therapy was good. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550111:day-3",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-23T04:32:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550111:day-4",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-22T04:32:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550111:day-5",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-21T04:32:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550111:day-6",
+    "senior_phone": "+14155550111",
+    "senior_name": "Patricia Nguyen",
+    "timestamp": "2026-12-20T04:32:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550111": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550111",
+     "label": "Patricia Nguyen",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Aspirin 81mg",
+     "label": "Aspirin 81mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Atorvastatin 40mg",
+     "label": "Atorvastatin 40mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Clopidogrel 75mg",
+     "label": "Clopidogrel 75mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Linh Nguyen",
+     "label": "Linh Nguyen",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Service:Doctor appointment",
+     "label": "Doctor appointment",
+     "type": "Service"
+    },
+    {
+     "id": "Service:Transportation",
+     "label": "Transportation",
+     "type": "Service"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550111",
+     "to": "Medication:Aspirin 81mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550111",
+     "to": "Medication:Atorvastatin 40mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550111",
+     "to": "Medication:Clopidogrel 75mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550111",
+     "to": "FamilyMember:Linh Nguyen",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550111",
+     "to": "Service:Doctor appointment",
+     "label": "NEEDS"
+    },
+    {
+     "from": "Senior:+14155550111",
+     "to": "Service:Transportation",
+     "label": "NEEDS"
+    },
+    {
+     "from": "Medication:Aspirin 81mg",
+     "to": "Medication:Clopidogrel 75mg",
+     "label": "INTERACTS_WITH"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550111": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550111",
+     "label": "Patricia Nguyen",
+     "type": "Senior"
+    }
+   ],
+   "edges": []
+  },
+  "/api/graph/drug-interactions/+14155550111": [
+   {
+    "drug1": "Aspirin 81mg",
+    "drug2": "Clopidogrel 75mg",
+    "note": "Often prescribed together after a stroke, but the pair raises bleeding risk.",
+    "ai_explanation": null
+   }
+  ],
+  "/api/graph/side-effects/+14155550111": [],
+  "/api/graph/similar-symptoms/+14155550111": [],
+  "/api/graph/conditions/+14155550111": [],
+  "/api/graph/doctors/+14155550111": [],
+  "/api/graph/care-plan/+14155550111": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [
+     {
+      "drug1": "Aspirin 81mg",
+      "drug2": "Clopidogrel 75mg",
+      "note": "Often prescribed together after a stroke, but the pair raises bleeding risk."
+     }
+    ],
+    "side_effects": [],
+    "conditions": []
+   }
+  },
+  "/api/seniors/+14155550112": {
+   "name": "Eleanor Price",
+   "phone": "+14155550112",
+   "checkin_schedule": "10:30",
+   "notes": "Diabetic neuropathy. Prefers morning calls.",
+   "medications": [
+    "Gabapentin 300mg",
+    "Acetaminophen 500mg PRN"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Marcus Price",
+     "phone": "+14155550162",
+     "relation": "son"
+    }
+   ]
+  },
+  "/api/checkins/+14155550112": [
+   {
+    "key": "+14155550112:day-0",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-26T04:25:21.504223+00:00",
+    "transcript": "I'm so groggy this morning. I haven't taken my pills yet.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": false,
+    "summary": "Mood: neutral. Medications not taken. Symptoms: drowsiness.",
+    "symptoms": [
+     "drowsiness"
+    ]
+   },
+   {
+    "key": "+14155550112:day-1",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-25T04:25:21.504223+00:00",
+    "transcript": "My feet hurt a little. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: pain.",
+    "symptoms": [
+     "pain"
+    ]
+   },
+   {
+    "key": "+14155550112:day-2",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-24T04:25:21.504223+00:00",
+    "transcript": "Okay today. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550112:day-3",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-23T04:25:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550112:day-4",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-22T04:25:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550112:day-5",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-21T04:25:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550112:day-6",
+    "senior_phone": "+14155550112",
+    "senior_name": "Eleanor Price",
+    "timestamp": "2026-12-20T04:25:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550112": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550112",
+     "label": "Eleanor Price",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Acetaminophen 500mg PRN",
+     "label": "Acetaminophen 500mg PRN",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Gabapentin 300mg",
+     "label": "Gabapentin 300mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Marcus Price",
+     "label": "Marcus Price",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:drowsiness",
+     "label": "drowsiness",
+     "type": "Symptom"
+    },
+    {
+     "id": "Symptom:pain",
+     "label": "pain",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Chronic pain",
+     "label": "Chronic pain",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550112",
+     "to": "Medication:Acetaminophen 500mg PRN",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550112",
+     "to": "Medication:Gabapentin 300mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550112",
+     "to": "FamilyMember:Marcus Price",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550112",
+     "to": "Symptom:drowsiness",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Senior:+14155550112",
+     "to": "Symptom:pain",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Gabapentin 300mg",
+     "to": "Symptom:drowsiness",
+     "label": "SIDE_EFFECT"
+    },
+    {
+     "from": "Symptom:pain",
+     "to": "Condition:Chronic pain",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550112": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550112",
+     "label": "Eleanor Price",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:pain",
+     "label": "pain",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Chronic pain",
+     "label": "Chronic pain",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Caspian Rook",
+     "label": "Dr. Caspian Rook",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Lantern Hill Clinic",
+     "label": "Lantern Hill Clinic",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Orson Whitlow",
+     "label": "Dr. Orson Whitlow",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Quiet Harbor Health",
+     "label": "Quiet Harbor Health",
+     "type": "Clinic"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550112",
+     "to": "Symptom:pain",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:pain",
+     "to": "Condition:Chronic pain",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Condition:Chronic pain",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Caspian Rook",
+     "to": "Clinic:Lantern Hill Clinic",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Condition:Chronic pain",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Clinic:Quiet Harbor Health",
+     "label": "PRACTICES_AT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550112": [],
+  "/api/graph/side-effects/+14155550112": [
+   {
+    "medication": "Gabapentin 300mg",
+    "symptom": "drowsiness"
+   }
+  ],
+  "/api/graph/similar-symptoms/+14155550112": [
+   {
+    "symptom": "pain",
+    "other_senior": "Margaret Johnson",
+    "other_phone": "+14155550101"
+   },
+   {
+    "symptom": "pain",
+    "other_senior": "Walter Kim",
+    "other_phone": "+14155550110"
+   }
+  ],
+  "/api/graph/conditions/+14155550112": [
+   {
+    "condition": "Chronic pain",
+    "symptoms": [
+     "pain"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550112": [
+   {
+    "name": "Dr. Orson Whitlow",
+    "specialty": "Geriatrics",
+    "phone": "+14155550171",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Quiet Harbor Health",
+    "city": "Port Ellery",
+    "conditions": [
+     "Chronic pain"
+    ]
+   },
+   {
+    "name": "Dr. Caspian Rook",
+    "specialty": "Primary care",
+    "phone": "+14155550173",
+    "rating": 4.7,
+    "senior_care": false,
+    "clinic": "Lantern Hill Clinic",
+    "city": "Marrowbrook",
+    "conditions": [
+     "Chronic pain"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550112": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [],
+    "side_effects": [
+     {
+      "medication": "Gabapentin 300mg",
+      "symptom": "drowsiness"
+     }
+    ],
+    "conditions": [
+     {
+      "condition": "Chronic pain",
+      "symptoms": [
+       "pain"
+      ]
+     }
+    ]
+   }
+  },
+  "/api/seniors/+14155550113": {
+   "name": "Samuel Rivera",
+   "phone": "+14155550113",
+   "checkin_schedule": "07:30",
+   "notes": "Asthma. Sulfa allergy noted in his chart.",
+   "medications": [
+    "Prednisone 10mg",
+    "Montelukast 10mg",
+    "Albuterol HFA 90mcg"
+   ],
+   "emergency_contacts": [
+    {
+     "name": "Elena Rivera",
+     "phone": "+14155550163",
+     "relation": "wife"
+    }
+   ]
+  },
+  "/api/checkins/+14155550113": [
+   {
+    "key": "+14155550113:day-0",
+    "senior_phone": "+14155550113",
+    "senior_name": "Samuel Rivera",
+    "timestamp": "2026-12-26T04:18:21.504223+00:00",
+    "transcript": "Slept better, feeling good. I took my pills and used my inhaler.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550113:day-1",
+    "senior_phone": "+14155550113",
+    "senior_name": "Samuel Rivera",
+    "timestamp": "2026-12-25T04:18:21.504223+00:00",
+    "transcript": "I was up all night. I took my medications.",
+    "mood": "neutral",
+    "wellness_score": 5,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken. Symptoms: insomnia.",
+    "symptoms": [
+     "insomnia"
+    ]
+   },
+   {
+    "key": "+14155550113:day-2",
+    "senior_phone": "+14155550113",
+    "senior_name": "Samuel Rivera",
+    "timestamp": "2026-12-24T04:18:21.504223+00:00",
+    "transcript": "Breathing is good. I used my inhaler.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550113:day-3",
+    "senior_phone": "+14155550113",
+    "senior_name": "Samuel Rivera",
+    "timestamp": "2026-12-23T04:18:21.504223+00:00",
+    "transcript": "Good day. I took my pills and went for a short walk.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550113:day-4",
+    "senior_phone": "+14155550113",
+    "senior_name": "Samuel Rivera",
+    "timestamp": "2026-12-22T04:18:21.504223+00:00",
+    "transcript": "Doing fine. I took my meds and had a nice phone call yesterday.",
+    "mood": "happy",
+    "wellness_score": 8,
+    "medication_taken": true,
+    "summary": "Mood: happy. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550113:day-5",
+    "senior_phone": "+14155550113",
+    "senior_name": "Samuel Rivera",
+    "timestamp": "2026-12-21T04:18:21.504223+00:00",
+    "transcript": "I'm okay, nothing special. I took my pills.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   },
+   {
+    "key": "+14155550113:day-6",
+    "senior_phone": "+14155550113",
+    "senior_name": "Samuel Rivera",
+    "timestamp": "2026-12-20T04:18:21.504223+00:00",
+    "transcript": "I'm feeling good today. I took all my medications this morning.",
+    "mood": "neutral",
+    "wellness_score": 7,
+    "medication_taken": true,
+    "summary": "Mood: neutral. Medications taken.",
+    "symptoms": []
+   }
+  ],
+  "/api/graph/care-network/+14155550113": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550113",
+     "label": "Samuel Rivera",
+     "type": "Senior"
+    },
+    {
+     "id": "Medication:Albuterol HFA 90mcg",
+     "label": "Albuterol HFA 90mcg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Montelukast 10mg",
+     "label": "Montelukast 10mg",
+     "type": "Medication"
+    },
+    {
+     "id": "Medication:Prednisone 10mg",
+     "label": "Prednisone 10mg",
+     "type": "Medication"
+    },
+    {
+     "id": "FamilyMember:Elena Rivera",
+     "label": "Elena Rivera",
+     "type": "FamilyMember"
+    },
+    {
+     "id": "Symptom:insomnia",
+     "label": "insomnia",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Depression risk",
+     "label": "Depression risk",
+     "type": "Condition"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550113",
+     "to": "Medication:Albuterol HFA 90mcg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550113",
+     "to": "Medication:Montelukast 10mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550113",
+     "to": "Medication:Prednisone 10mg",
+     "label": "TAKES"
+    },
+    {
+     "from": "Senior:+14155550113",
+     "to": "FamilyMember:Elena Rivera",
+     "label": "HAS_CONTACT"
+    },
+    {
+     "from": "Senior:+14155550113",
+     "to": "Symptom:insomnia",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Medication:Prednisone 10mg",
+     "to": "Symptom:insomnia",
+     "label": "SIDE_EFFECT"
+    },
+    {
+     "from": "Symptom:insomnia",
+     "to": "Condition:Depression risk",
+     "label": "SUGGESTS"
+    }
+   ]
+  },
+  "/api/graph/doctors-network/+14155550113": {
+   "nodes": [
+    {
+     "id": "Senior:+14155550113",
+     "label": "Samuel Rivera",
+     "type": "Senior"
+    },
+    {
+     "id": "Symptom:insomnia",
+     "label": "insomnia",
+     "type": "Symptom"
+    },
+    {
+     "id": "Condition:Depression risk",
+     "label": "Depression risk",
+     "type": "Condition"
+    },
+    {
+     "id": "Doctor:Dr. Clementine Ashdown",
+     "label": "Dr. Clementine Ashdown",
+     "type": "Doctor"
+    },
+    {
+     "id": "Clinic:Quiet Harbor Health",
+     "label": "Quiet Harbor Health",
+     "type": "Clinic"
+    },
+    {
+     "id": "Doctor:Dr. Orson Whitlow",
+     "label": "Dr. Orson Whitlow",
+     "type": "Doctor"
+    }
+   ],
+   "edges": [
+    {
+     "from": "Senior:+14155550113",
+     "to": "Symptom:insomnia",
+     "label": "REPORTED"
+    },
+    {
+     "from": "Symptom:insomnia",
+     "to": "Condition:Depression risk",
+     "label": "SUGGESTS"
+    },
+    {
+     "from": "Doctor:Dr. Clementine Ashdown",
+     "to": "Condition:Depression risk",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Clementine Ashdown",
+     "to": "Clinic:Quiet Harbor Health",
+     "label": "PRACTICES_AT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Condition:Depression risk",
+     "label": "CAN_TREAT"
+    },
+    {
+     "from": "Doctor:Dr. Orson Whitlow",
+     "to": "Clinic:Quiet Harbor Health",
+     "label": "PRACTICES_AT"
+    }
+   ]
+  },
+  "/api/graph/drug-interactions/+14155550113": [],
+  "/api/graph/side-effects/+14155550113": [
+   {
+    "medication": "Prednisone 10mg",
+    "symptom": "insomnia"
+   }
+  ],
+  "/api/graph/similar-symptoms/+14155550113": [
+   {
+    "symptom": "insomnia",
+    "other_senior": "Ruth Okonkwo",
+    "other_phone": "+14155550109"
+   }
+  ],
+  "/api/graph/conditions/+14155550113": [
+   {
+    "condition": "Depression risk",
+    "symptoms": [
+     "insomnia"
+    ]
+   }
+  ],
+  "/api/graph/doctors/+14155550113": [
+   {
+    "name": "Dr. Clementine Ashdown",
+    "specialty": "Psychiatry",
+    "phone": "+14155550181",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Quiet Harbor Health",
+    "city": "Port Ellery",
+    "conditions": [
+     "Depression risk"
+    ]
+   },
+   {
+    "name": "Dr. Orson Whitlow",
+    "specialty": "Geriatrics",
+    "phone": "+14155550171",
+    "rating": 4.8,
+    "senior_care": true,
+    "clinic": "Quiet Harbor Health",
+    "city": "Port Ellery",
+    "conditions": [
+     "Depression risk"
+    ]
+   }
+  ],
+  "/api/graph/care-plan/+14155550113": {
+   "care_plan": null,
+   "evidence": {
+    "interactions": [],
+    "side_effects": [
+     {
+      "medication": "Prednisone 10mg",
+      "symptom": "insomnia"
+     }
+    ],
+    "conditions": [
+     {
+      "condition": "Depression risk",
+      "symptoms": [
+       "insomnia"
+      ]
+     }
+    ]
+   }
+  }
+ }
+}

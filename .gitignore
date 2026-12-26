@@ -7,3 +7,7 @@ node_modules
 *.tar.gz
 *.zip
 .DS_Store
+.vercel
+.claude
+.ruff_cache
+.pytest_cache
