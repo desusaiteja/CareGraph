@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareGraph: AI check-ins for older adults</title>
+    <meta name="description" content="An AI care companion that talks with older adults, maps what they say in a Neo4j graph, and flags what their family should know. Try a live call.">
+    <meta property="og:title" content="CareGraph: AI check-ins for older adults">
+    <meta property="og:description" content="Take a live check-in call and see your words land in a knowledge graph.">
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+    <script src="/static/landing.js" defer></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; color: #111827; }
+
+        /* Hero */
+        .hero {
+            min-height: 88vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 50%, #fefce8 100%);
+            text-align: center; padding: 2rem;
+        }
+        .hero-badge { display: inline-block; background: #dbeafe; color: #2563eb; font-size: 0.85rem; font-weight: 600; padding: 0.4rem 1rem; border-radius: 20px; margin-bottom: 1.5rem; }
+        .hero h1 { font-size: 3.5rem; font-weight: 800; line-height: 1.1; margin-bottom: 1.25rem; max-width: 700px; }
+        .hero h1 span { color: #2563eb; }
+        .hero p { font-size: 1.25rem; color: #4b5563; max-width: 600px; margin-bottom: 2rem; line-height: 1.6; }
+        .hero-buttons { display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center; }
+        .btn-hero { padding: 0.8rem 2rem; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer; border: none; text-decoration: none; }
+        .btn-hero.primary { background: #2563eb; color: white; }
+        .btn-hero.primary:hover { background: #1d4ed8; }
+        .btn-hero.secondary { background: white; color: #374151; border: 1px solid #d1d5db; }
+        .btn-hero.secondary:hover { background: #f9fafb; }
+
+        /* Problem */
+        .problem { padding: 5rem 2rem; background: #fff; }
+        .problem .container { max-width: 1000px; margin: 0 auto; }
+        .section-label { font-size: 0.85rem; font-weight: 600; color: #dc2626; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+        .problem h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .problem .subtitle { font-size: 1.15rem; color: #4b5563; margin-bottom: 3rem; max-width: 700px; }
+
+        .problem-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .problem-card { background: #fef2f2; border: 1px solid #fecaca; border-radius: 12px; padding: 1.5rem; }
+        .problem-card .icon { font-size: 2rem; margin-bottom: 0.75rem; }
+        .problem-card h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .problem-card p { font-size: 0.9rem; color: #4b5563; line-height: 1.5; }
+        
+        /* Solution */
+        .solution { padding: 5rem 2rem; background: #f9fafb; }
+        .solution .container { max-width: 1000px; margin: 0 auto; }
+        .solution h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .solution .subtitle { font-size: 1.15rem; color: #4b5563; margin-bottom: 3rem; max-width: 700px; }
+
+        .flow-steps { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+        .flow-step { flex: 1; min-width: 200px; background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; text-align: center; position: relative; }
+        .flow-step .step-num { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%; background: #2563eb; color: white; font-weight: 700; font-size: 0.9rem; margin-bottom: 0.75rem; }
+        .flow-step .step-icon { font-size: 2.5rem; margin-bottom: 0.75rem; }
+        .flow-step h3 { font-size: 1rem; font-weight: 600; margin-bottom: 0.5rem; }
+        .flow-step p { font-size: 0.85rem; color: #4b5563; line-height: 1.5; }
+        .flow-arrow { display: flex; align-items: center; font-size: 1.5rem; color: #d1d5db; font-weight: bold; padding-top: 3rem; }
+
+        /* Tech */
+        .tech { padding: 5rem 2rem; background: #fff; }
+        .tech .container { max-width: 1000px; margin: 0 auto; text-align: center; }
+        .tech h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .tech .subtitle { font-size: 1.15rem; color: #4b5563; margin-bottom: 3rem; }
+
+        .tech-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; text-align: left; }
+        .tech-card { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 12px; padding: 1.5rem; }
+        .tech-card .tech-name { font-size: 1rem; font-weight: 700; margin-bottom: 0.25rem; }
+        .tech-card .tech-role { font-size: 0.8rem; color: #2563eb; font-weight: 600; text-transform: uppercase; margin-bottom: 0.5rem; }
+        .tech-card p { font-size: 0.85rem; color: #4b5563; line-height: 1.5; }
+
+        /* Graph */
+        .graph-section { padding: 5rem 2rem; background: #f0fdf4; }
+        .graph-section .container { max-width: 1000px; margin: 0 auto; }
+        .graph-section h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .graph-section .subtitle { font-size: 1.15rem; color: #4b5563; margin-bottom: 2rem; max-width: 700px; }
+        .graph-demo { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 2rem; font-family: monospace; font-size: 0.9rem; line-height: 2; }
+        .graph-demo .node { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 6px; font-weight: 600; }
+        .graph-demo .senior { background: #dbeafe; color: #2563eb; }
+        .graph-demo .med { background: #dcfce7; color: #16a34a; }
+        .graph-demo .sym { background: #fee2e2; color: #dc2626; }
+        .graph-demo .cond { background: #f3e8ff; color: #7c3aed; }
+        .graph-demo .rel { color: #4b5563; font-size: 0.8rem; }
+        .graph-demo .insight { background: #fef3c7; border: 1px solid #fde68a; border-radius: 8px; padding: 0.75rem 1rem; margin-top: 1rem; font-family: -apple-system, sans-serif; }
+        .graph-demo .insight strong { color: #b45309; }
+
+
+        /* CTA */
+        .cta { padding: 5rem 2rem; background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%); text-align: center; color: white; }
+        .cta h2 { font-size: 2.5rem; font-weight: 700; margin-bottom: 1rem; }
+        .cta p { font-size: 1.15rem; opacity: 0.9; margin-bottom: 2rem; }
+        .cta .btn-hero.primary { background: white; color: #2563eb; }
+        .cta .btn-hero.primary:hover { background: #f0f0f0; }
+
+        .live-stats { padding: 5rem 2rem; background: #eff6ff; }
+        .live-stat-card { background: white; border: 1px solid #e5e7eb; border-radius: 12px; padding: 2rem; }
+        .live-stat-num { font-size: 3rem; font-weight: 800; color: #2563eb; }
+        .live-stat-label { font-size: 0.9rem; color: #4b5563; margin-top: 0.25rem; }
+
+        .live-stats .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .credits { padding: 2.5rem 1.5rem; text-align: center; font-size: 0.9rem; color: #4b5563; line-height: 1.7; }
+        .credits a { color: #1d4ed8; }
+        :focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+        [hidden] { display: none !important; }
+
+        @media (max-width: 768px) {
+            .live-stats .grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; } .live-stat-card { padding: 1.25rem; } .live-stat-num { font-size: 2.2rem; }
+            .problem, .solution, .tech, .graph-section, .cta, .live-stats { padding: 3.5rem 1.25rem; }
+            .problem h2, .solution h2, .tech h2, .graph-section h2, .cta h2 { font-size: 1.8rem; }
+            .graph-demo { padding: 1.25rem; font-size: 0.82rem; }
+            .hero h1 { font-size: 2.2rem; }
+            .problem-grid, .tech-grid { grid-template-columns: 1fr; }
+            .flow-steps { flex-direction: column; }
+            .flow-arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<section class="hero">
+    <div class="hero-badge">Built at HackWithBay 2.0</div>
+    <h1>Every senior deserves a <span>daily check-in</span></h1>
+    <p>CareGraph is an AI care companion. It talks with older adults, maps what they say in a knowledge graph, and flags what their family should know.</p>
+    <div class="hero-buttons">
+        <a href="/demo/" class="btn-hero primary">📞 Try a check-in call</a>
+        <a href="/dashboard/" class="btn-hero secondary">Open the dashboard</a>
+    </div>
+</section>
+
+<section class="problem" id="problem">
+    <div class="container">
+        <div class="section-label">The problem</div>
+        <h2>A lot can happen between doctor visits</h2>
+        <p class="subtitle">Small changes at home are easy to miss, and nobody sees the whole picture.</p>
+        <div class="problem-grid">
+            <div class="problem-card"><div class="icon" aria-hidden="true">👵</div><h3>Symptoms go unmentioned</h3><p>“I didn't want to bother anyone” is how a dizzy spell becomes a fall.</p></div>
+            <div class="problem-card"><div class="icon" aria-hidden="true">💊</div><h3>Medications pile up</h3><p>With several prescriptions, it's hard to tell a new symptom from a side effect.</p></div>
+            <div class="problem-card"><div class="icon" aria-hidden="true">📱</div><h3>Families are stretched</h3><p>Relatives want to know how things are going, but can't always be there to ask.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="solution" id="solution">
+    <div class="container">
+        <div class="section-label" style="color:#2563eb;">How it works</div>
+        <h2>From a conversation to the right person</h2>
+        <p class="subtitle">You can try every step below yourself.</p>
+        <div class="flow-steps">
+            <div class="flow-step"><div class="step-num">1</div><div class="step-icon" aria-hidden="true">📞</div><h3>A friendly call</h3><p>Grace, the AI care companion, asks how they are and listens.</p></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><div class="step-num">2</div><div class="step-icon" aria-hidden="true">📝</div><h3>A clear check-in</h3><p>AI turns the talk into mood, medications, symptoms and requests for help.</p></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><div class="step-num">3</div><div class="step-icon" aria-hidden="true">🔗</div><h3>Connected in Neo4j</h3><p>The graph links symptoms to medications, conditions and doctors.</p></div>
+            <div class="flow-arrow" aria-hidden="true">→</div>
+            <div class="flow-step"><div class="step-num">4</div><div class="step-icon" aria-hidden="true">🔔</div><h3>A useful alert</h3><p>Rules decide what matters and which family member should know.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="graph-section" id="graph">
+    <div class="container">
+        <div class="section-label" style="color:#15803d;">Why a graph</div>
+        <h2>The answer is in the connections</h2>
+        <p class="subtitle">Dorothy says she's dizzy. On its own, that's a note in a file. In a graph, it's a lead.</p>
+        <div class="graph-demo">
+            <span class="node senior">Dorothy</span> <span class="rel">—[TAKES]→</span> <span class="node med">Lisinopril 10mg</span><br>
+            <span class="node senior">Dorothy</span> <span class="rel">—[REPORTED]→</span> <span class="node sym">dizziness</span><br>
+            <span class="node med">Lisinopril 10mg</span> <span class="rel">—[SIDE_EFFECT]→</span> <span class="node sym">dizziness</span><br>
+            <span class="node sym">dizziness</span> <span class="rel">—[SUGGESTS]→</span> <span class="node cond">Low blood pressure</span>
+            <div class="insight"><strong>What the family sees:</strong> Dorothy's dizziness may be linked to Lisinopril. Worth raising with her doctor.</div>
+        </div>
+    </div>
+</section>
+
+<section class="tech" id="tech">
+    <div class="container">
+        <div class="section-label" style="color:#7c3aed;">Under the hood</div>
+        <h2>Built to be small and dependable</h2>
+        <p class="subtitle">Four main parts, all on free tiers.</p>
+        <div class="tech-grid" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));">
+            <div class="tech-card"><div class="tech-role">Graph database</div><div class="tech-name">Neo4j Aura</div><p>Holds the care network. Every insight is a Cypher query you can read on the dashboard.</p></div>
+            <div class="tech-card"><div class="tech-role">Voice and language</div><div class="tech-name">Google Gemini</div><p>Gemini Live holds the conversation in your browser. A text model reads the transcript.</p></div>
+            <div class="tech-card"><div class="tech-role">Backend</div><div class="tech-name">FastAPI</div><p>Runs the graph queries and alert rules, and guards the demo call.</p></div>
+            <div class="tech-card"><div class="tech-role">Hosting</div><div class="tech-name">Vercel</div><p>Pages load from a global network. If the database is resting, a saved copy takes over.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="live-stats" id="stats">
+    <div class="container" style="max-width:1000px;margin:0 auto;text-align:center;">
+        <h2 style="font-size:2rem;font-weight:700;margin-bottom:2rem;">In the demo graph right now</h2>
+        <div class="grid">
+            <div class="live-stat-card"><div class="live-stat-num" id="ls-seniors">–</div><div class="live-stat-label">Seniors</div></div>
+            <div class="live-stat-card"><div class="live-stat-num" id="ls-doctors">–</div><div class="live-stat-label">Doctors</div></div>
+            <div class="live-stat-card"><div class="live-stat-num" id="ls-nodes">–</div><div class="live-stat-label">Nodes</div></div>
+            <div class="live-stat-card"><div class="live-stat-num" id="ls-edges">–</div><div class="live-stat-label">Relationships</div></div>
+        </div>
+    </div>
+</section>
+
+<section class="cta">
+    <h2>Hear it for yourself</h2>
+    <p>Two minutes, no sign-up, and nothing is saved.</p>
+    <a href="/demo/" class="btn-hero primary">📞 Try a check-in call</a>
+</section>
+
+<footer class="credits">
+    <p>Based on the original <a href="https://github.com/SankarSubbayya/CareGraph">CareGraph</a> hackathon project by
+        <a href="https://github.com/SankarSubbayya">Sankar</a>, <a href="https://github.com/desusaiteja">Sai Teja Desu</a> and
+        <a href="https://github.com/mithileshgau">Mithilesh</a>. This version: <a href="https://github.com/desusaiteja/CareGraph">source on GitHub</a>.</p>
+    <p>A demo, not a medical service. Every person and clinic in it is fictional.</p>
+</footer>
+
+</body>
+</html>

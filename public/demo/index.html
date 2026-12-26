@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Try a CareGraph check-in call</title>
+    <meta name="description" content="Play a fictional senior, talk to CareGraph's AI care companion, and see what the family would see.">
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="stylesheet" href="/static/demo.css">
+    <script src="/static/vendor/vis-network.min.js" defer></script>
+    <script src="/static/demo.js" type="module"></script>
+</head>
+<body class="demo">
+    <header class="demo-top">
+        <a href="/" class="sidebar-logo"><span class="logo-icon">🔗</span><span class="logo-text">CareGraph</span></a>
+        <a href="/dashboard/" class="btn">Dashboard</a>
+    </header>
+
+    <main>
+        <!-- 1. Choose who to play -->
+        <section id="step-choose">
+            <h1>Take a check-in call</h1>
+            <p class="lead">You play a senior. Grace, our AI care companion, calls to see how you are. When you hang up, you'll see what your family would see.</p>
+            <fieldset class="roles"><legend>Who will you be?</legend><div id="roles" class="role-grid"></div></fieldset>
+            <div id="cue-card" class="cue-card" hidden>
+                <h2>Your part</h2><ul id="cues"></ul><p class="sub">Say it your own way. You can make things up, too.</p>
+            </div>
+            <div id="live-actions" hidden>
+                <label class="consent"><input type="checkbox" id="consent">
+                    <span>I'm 18 or older, and I won't share real health or personal details. Google processes the call and may use it to improve its products. CareGraph doesn't save it.</span></label>
+                <div class="actions">
+                    <button id="talk-btn" class="btn btn-primary btn-large" disabled>🎙️ Answer and talk</button>
+                    <button id="type-btn" class="btn btn-large" disabled>⌨️ Answer and type</button>
+                </div>
+            </div>
+            <p id="choose-note" class="notice" hidden></p>
+            <p id="sample-line" hidden><button id="sample-btn" class="link-btn">Watch a sample call instead</button></p>
+        </section>
+
+        <!-- 2. On the call -->
+        <section id="step-call" hidden>
+            <div class="call-card">
+                <div id="orb" class="orb" aria-hidden="true"><span>G</span></div>
+                <h2>Grace <span class="sub">AI care companion</span></h2>
+                <p id="call-status" role="status">Connecting…</p>
+                <p id="call-timer" class="timer" aria-hidden="true"></p>
+                <div class="actions center">
+                    <button id="mute-btn" class="btn" aria-pressed="false" hidden>Mute me</button>
+                    <button id="volume-btn" class="btn" aria-pressed="false">Silence Grace</button>
+                    <button id="hangup-btn" class="btn btn-danger">Hang up</button>
+                </div>
+            </div>
+            <aside class="cue-card"><h2 id="playing"></h2><ul id="cues-live"></ul></aside>
+            <div class="transcript-box">
+                <div id="transcript" class="transcript" tabindex="0" aria-label="Transcript"></div>
+                <form id="say-form"><input id="say-text" maxlength="500" autocomplete="off" placeholder="Type a reply" aria-label="Type a reply"><button class="btn btn-primary">Send</button></form>
+            </div>
+        </section>
+
+        <!-- 3. The result -->
+        <section id="step-result" hidden>
+            <div id="result"></div>
+            <div class="actions"><button id="again-btn" class="btn btn-primary btn-large">Take another call</button><a class="btn btn-large" href="/dashboard/">See the full dashboard</a></div>
+        </section>
+    </main>
+
+    <footer class="demo-foot">
+        <p>This is a demo, not a medical service. Everyone in it is fictional. In an emergency call 911. If you're thinking about suicide, call or text 988.</p>
+    </footer>
+</body>
+</html>

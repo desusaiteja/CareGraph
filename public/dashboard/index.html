@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CareGraph dashboard</title>
+    <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="/static/vendor/vis-network.min.js" defer></script>
+    <script src="/static/app.js" type="module"></script>
+</head>
+<body>
+    <nav class="sidebar" aria-label="Dashboard">
+        <a href="/" class="sidebar-logo"><span class="logo-icon">🔗</span><span class="logo-text">CareGraph</span></a>
+        <a href="/demo/" class="sidebar-item sidebar-cta"><span class="sidebar-icon">📞</span> Try a demo call</a>
+        <div class="sidebar-label">MENU</div>
+        <a href="#seniors" class="sidebar-item"><span class="sidebar-icon">👥</span> Seniors</a>
+        <a href="#alerts" class="sidebar-item"><span class="sidebar-icon">🔔</span> Alerts <span id="alert-badge" class="nav-badge" hidden></span></a>
+        <a href="#graph" class="sidebar-item"><span class="sidebar-icon">🔗</span> Graph view</a>
+        <a href="#reasoning" class="sidebar-item"><span class="sidebar-icon">🧩</span> Graph reasoning</a>
+        <a href="#insights" class="sidebar-item"><span class="sidebar-icon">🧠</span> Insights</a>
+        <a href="/" class="sidebar-item"><span class="sidebar-icon">🏠</span> Home</a>
+    </nav>
+
+    <main class="main-content">
+        <p class="demo-note">Demo data: every person, clinic and phone number is fictional. <span id="data-source"></span></p>
+
+        <section id="page-seniors" class="page">
+            <div class="page-header"><h1>Seniors</h1><button id="tour-btn" class="btn btn-primary">▶ Take the tour</button></div>
+            <div class="stats-row">
+                <div class="stat-card"><div class="stat-label">Seniors</div><div class="stat-value" id="stat-total">–</div></div>
+                <div class="stat-card"><div class="stat-label">Active alerts</div><div class="stat-value stat-orange" id="stat-alerts">–</div></div>
+                <div class="stat-card"><div class="stat-label">Average wellness</div><div class="stat-value" id="stat-avg">–</div></div>
+                <div class="stat-card"><div class="stat-label">Graph nodes</div><div class="stat-value stat-green" id="stat-nodes">–</div></div>
+            </div>
+            <div class="table-container">
+                <table class="data-table">
+                    <thead><tr><th>Name</th><th>Today</th><th>Wellness</th><th>What they said today</th><th>Medications</th><th></th></tr></thead>
+                    <tbody id="seniors-tbody"><tr><td colspan="6" class="empty-state">Loading…</td></tr></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="page-alerts" class="page">
+            <div class="page-header"><h1>Alerts</h1></div>
+            <p class="page-intro">Raised by today's check-ins. A critical alert would go to every family contact, a high one to the first contact, and the rest stay on this page.</p>
+            <div id="alerts-list"></div>
+        </section>
+
+        <section id="page-graph" class="page">
+            <div class="page-header"><h1>Graph view</h1></div>
+            <div class="controls">
+                <select class="senior-select" aria-label="Senior"></select>
+                <div class="tabs" role="group" aria-label="Graph">
+                    <button class="btn active" data-graph="care-network">Care network</button>
+                    <button class="btn" data-graph="doctors-network">Doctors</button>
+                </div>
+            </div>
+            <div id="graph-container" class="graph-container"></div>
+            <div id="graph-legend" class="graph-legend"></div>
+        </section>
+
+        <section id="page-reasoning" class="page">
+            <div class="page-header"><h1>Graph reasoning</h1></div>
+            <p class="page-intro">Follow the graph from a senior to a doctor, one query at a time.</p>
+            <div class="controls">
+                <select class="senior-select" aria-label="Senior"></select>
+                <button id="reasoning-btn" class="btn btn-primary">Start</button>
+            </div>
+            <div id="reasoning-steps"></div>
+        </section>
+
+        <section id="page-insights" class="page">
+            <div class="page-header"><h1>Insights</h1></div>
+            <div class="controls">
+                <select class="senior-select" aria-label="Senior"></select>
+                <div class="tabs" role="group" aria-label="Insight">
+                    <button class="btn active" data-insight="care-plan">Care plan</button>
+                    <button class="btn" data-insight="drug-interactions">Drug interactions</button>
+                    <button class="btn" data-insight="side-effects">Side effects</button>
+                    <button class="btn" data-insight="conditions">Conditions</button>
+                    <button class="btn" data-insight="doctors">Doctors</button>
+                    <button class="btn" data-insight="similar-symptoms">Similar seniors</button>
+                </div>
+            </div>
+            <div id="insights-content" class="panel"></div>
+            <h2 class="section-title">Search everyone</h2>
+            <form id="search-form" class="controls">
+                <select id="search-kind" aria-label="Search by"><option value="symptom">Symptom</option><option value="medication">Medication</option></select>
+                <input id="search-text" type="search" required minlength="2" maxlength="60" placeholder="dizziness" aria-label="Search text">
+                <button class="btn">Find seniors</button>
+            </form>
+            <div id="search-results"></div>
+        </section>
+    </main>
+
+    <div id="tour" class="tour" hidden role="status">
+        <h2 id="tour-title"></h2>
+        <p id="tour-text"></p>
+        <div class="tour-bar"><div id="tour-fill"></div></div>
+        <div class="tour-actions"><button id="tour-stop" class="btn btn-small">Stop</button><button id="tour-next" class="btn btn-small btn-primary">Next</button></div>
+    </div>
+</body>
+</html>
