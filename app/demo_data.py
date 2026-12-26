@@ -134,7 +134,7 @@ SIDE_EFFECTS = [
 ]
 
 SYMPTOM_CONDITIONS = [
-    ("dizziness", "Low blood pressure"), ("dizziness", "Dehydration"), ("fall", "Fall risk"),
+    ("dizziness", "Low blood pressure"), ("dizziness", "Dehydration"), ("fall", "Balance problems"),
     ("chest pain", "Cardiac event"), ("stroke signs", "Stroke"), ("heavy bleeding", "Bleeding risk"),
     ("confusion", "Cognitive decline"), ("loneliness", "Depression risk"), ("insomnia", "Depression risk"),
     ("shortness of breath", "COPD flare-up"), ("cough", "COPD flare-up"), ("weakness", "Low blood sugar"),
@@ -152,9 +152,9 @@ CLINICS = {
 # (name, specialty, clinic, rating, senior care, conditions they can treat)
 DOCTORS = [
     ("Dr. Juniper Vale", "Geriatrics", "Lantern Hill Clinic", 4.9, True,
-     ["Fall risk", "Low blood pressure", "Dehydration", "Cognitive decline"]),
+     ["Balance problems", "Low blood pressure", "Dehydration", "Cognitive decline"]),
     ("Dr. Orson Whitlow", "Geriatrics", "Quiet Harbor Health", 4.8, True,
-     ["Fall risk", "Depression risk", "Chronic pain"]),
+     ["Balance problems", "Depression risk", "Chronic pain"]),
     ("Dr. Marigold Thackeray", "Primary care", "Fern & Finch Family Practice", 4.8, True,
      ["Low blood pressure", "Dehydration", "Stomach upset", "Low blood sugar"]),
     ("Dr. Caspian Rook", "Primary care", "Lantern Hill Clinic", 4.7, False,

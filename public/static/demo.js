@@ -187,11 +187,12 @@ function showWorking() {
 function renderResult(result, turns, sample = false) {
     const { checkin, alerts, trace } = result;
     const name = result.senior.split(' ')[0];
+    const start = text => esc(text[0].toUpperCase() + text.slice(1));  // for the start of a sentence
     const meds = { true: 'Taken', false: 'Missed' }[checkin.medication_taken] ?? 'Not sure';
     const notified = [...new Map(alerts.flatMap(a => a.notify).map(c => [c.name, c])).values()];
     const links = [
-        ...trace.side_effects.map(m => `<li><strong>${esc(m.symptom)}</strong> is a known side effect of <strong>${esc(m.medication)}</strong>, which ${esc(name)} takes.</li>`),
-        ...Object.entries(Object.groupBy(trace.conditions, c => c.symptom)).map(([symptom, rows]) => `<li><strong>${esc(symptom)}</strong> can point to ${rows.map(r => esc(r.condition.toLowerCase())).join(' or ')}.</li>`),
+        ...trace.side_effects.map(m => `<li><strong>${start(m.symptom)}</strong> is a known side effect of <strong>${esc(m.medication)}</strong>, which ${esc(name)} takes.</li>`),
+        ...Object.entries(Object.groupBy(trace.conditions, c => c.symptom)).map(([symptom, rows]) => `<li><strong>${start(symptom)}</strong> can point to ${rows.map(r => esc(r.condition.toLowerCase())).join(' or ')}.</li>`),
         ...(trace.doctors.length ? [`<li>Doctors who could help: ${[...new Map(trace.doctors.map(d => [d.name, d])).values()].slice(0, 3).map(d => `${esc(d.name)} (${esc(d.specialty.toLowerCase())})`).join(', ')}.</li>`] : []),
     ];
     $('result').innerHTML = `
